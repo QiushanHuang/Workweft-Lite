@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" class="ww-split">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分屏 · Workweft 织程 Lite</title>
+  <link rel="icon" href="/workweft-logo.png">
+  <link rel="stylesheet" href="/split.css">
+  <script type="module" src="/split.js"></script>
+</head>
+<body>
+  <header class="desk-tools" aria-label="分屏工具">
+    <img src="/workweft-logo.png" width="24" height="24" alt="Workweft">
+    <label class="desk-jump"><strong id="desk-label">分屏</strong>
+      <select aria-label="切换分格" title="跳到分格"></select>
+    </label>
+    <div class="desk-group" role="group" aria-label="拆分选中区域">
+      <button data-action="right" aria-label="向右分屏" title="在选中区域右侧增加一格"><i class="scheme right"></i><span>向右</span></button>
+      <button data-action="down" aria-label="向下分屏" title="在选中区域下方增加一格"><i class="scheme down"></i><span>向下</span></button>
+    </div>
+    <div class="desk-group" role="group" aria-label="调整排版">
+      <button data-action="swap" title="对调选中区域和相邻区域"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12l-3-3m3 9H2l3 3"/></svg>互换</button>
+      <button data-action="rotate" title="切换相邻区域的左右或上下排列"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 6a5.5 5.5 0 1 0 .3 3 M13 2v4H9"/></svg>转向</button>
+      <button data-action="equal" title="所有分隔条恢复居中"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3v10M14 3v10M8 2v12m-4-6h2m4 0h2"/></svg>均分</button>
+    </div>
+    <button id="desk-exit" data-action="exit" title="保留选中页，退出分屏">退出分屏</button>
+  </header>
+  <main id="desk" aria-label="分屏工作区"><div id="canvas"></div></main>
+  <p id="desk-status" role="status"></p>
+  <noscript>请启用 JavaScript 或<a href="/">返回单页</a></noscript>
+</body></html>

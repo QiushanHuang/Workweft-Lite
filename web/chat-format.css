@@ -1,0 +1,104 @@
+/* Local to conversation text, including quotes and selections in narrow readers. */
+.cx-rich {
+  min-inline-size:0;
+  line-height:1.75;
+  overflow-wrap:anywhere;
+  -webkit-user-select:text;
+  user-select:text;
+}
+.cx-rich :is(p,li,blockquote,th,td) {white-space:pre-wrap}
+.cx-rich :is(h4,h5,h6) {margin:1.15em 0 .4em;line-height:1.5;font-weight:660;color:var(--ink)}
+.cx-rich h4 {font-size:1.09em}
+.cx-rich h5 {font-size:1.02em}
+.cx-rich h6 {font-size:1em}
+.cx-rich :is(ol,ul) {padding-inline-start:1.55em;margin:.6em 0}
+.cx-rich li + li {margin-block-start:.28em}
+.cx-rich li::marker {color:var(--muted);font-variant-numeric:tabular-nums}
+.cx-rich li :is(ol,ul) {margin:.3em 0}
+.cx-rich blockquote {
+  border-inline-start:3px solid var(--green-border);
+  margin:.75em 0;
+  padding-inline-start:.95em;
+  color:var(--muted);
+}
+.cx-page .cx-rich :is(blockquote,li) > p {margin:0;color:inherit}
+.cx-page .cx-rich blockquote > p + p {margin-block-start:.65em}
+.cx-rich :is(.cx-table,.cx-code) {max-inline-size:100%;margin-block:.8em}
+.cx-rich .cx-table {
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  font-size:.92em;
+  line-height:1.5;
+}
+.cx-rich table {
+  border-collapse:collapse;
+  min-inline-size:100%;
+  font-variant-numeric:tabular-nums;
+}
+.cx-rich :is(td,th) {
+  min-inline-size:6ch;
+  padding:.54em .78em;
+  text-align:start;
+  vertical-align:top;
+  border-block-end:1px solid var(--line);
+}
+.cx-rich th {background:var(--tint);font-weight:630}
+.cx-rich .cx-center {text-align:center}
+.cx-rich .cx-end {text-align:end}
+.cx-rich code {font: .9em/1.55 var(--mono);overflow-wrap:anywhere}
+.cx-rich .cx-code {
+  position:relative;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  background:var(--bg);
+}
+.cx-rich [data-cx-ui] {-webkit-user-select:none;user-select:none}
+.cx-rich .cx-code-head,.cx-rich .cx-code > summary {
+  min-block-size:2.7rem;
+  padding:.65rem .85rem;
+  color:var(--muted);
+  font-size:.8rem;
+  font-weight:560;
+  line-height:1.65;
+}
+.cx-rich .cx-code > summary {cursor:pointer}
+.cx-rich .cx-code-head,.cx-rich .cx-code[open] > summary {padding-inline-end:7.6rem}
+.cx-rich .cx-code [data-cx-copy-code] {
+  position:absolute;
+  inset-block-start:.16rem;
+  inset-inline-end:.28rem;
+  min-block-size:2.3rem;
+  padding:.3em .65em;
+  font-size:.8rem;
+  background:transparent;
+  border-color:transparent;
+  color:var(--green);
+}
+.cx-rich .cx-code pre {
+  margin:0;
+  border-block-start:1px solid var(--line);
+  padding:.85rem;
+  border-radius:0 0 var(--radius-sm) var(--radius-sm);
+  background:transparent;
+  overflow:auto;
+  overscroll-behavior-inline:contain;
+  tab-size:4;
+  line-height:1.55;
+}
+.cx-rich .cx-code pre code {
+  display:block;
+  background:transparent;
+  padding:0;
+  white-space:pre;
+  color:var(--ink);
+  overflow-wrap:normal;
+}
+.cx-rich :is(summary,button,pre,.cx-table):focus-visible {outline:2px solid var(--focus);outline-offset:-2px}
+.cx-page .cx-rich > :first-child {margin-block-start:0}
+.cx-page .cx-rich > :last-child {margin-block-end:0}
+@media (max-width:600px) {
+  .cx-rich :is(ol,ul) {padding-inline-start:1.35em}
+  .cx-rich :is(th,td) {padding:.52em}
+  .cx-rich blockquote {padding-inline-start:.7em}
+  .cx-rich .cx-code pre {padding:.7rem}
+}

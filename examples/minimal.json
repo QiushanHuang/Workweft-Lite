@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-06-14T08:30:00Z",
+  "project": {"id": "example", "title": "My first board"},
+  "tasks": [{
+    "id": "build", "title": "Build",
+    "groups": [{
+      "id": "checks", "title": "Checks",
+      "items": [{"id": "tests", "title": "Tests", "done": 3, "running": 1, "target": 5}]
+    }]
+  }]
+}

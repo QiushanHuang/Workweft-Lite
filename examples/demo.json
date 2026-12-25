@@ -1,0 +1,3756 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-06-14T08:30:00Z",
+  "project": {
+    "id": "aurora",
+    "title": "Aurora · 极光短片",
+    "category": "影像制作 · 四组场景",
+    "description": "以镜头和光位为坐标，跟踪渲染、材质和调色。所有任务、读数与对话均为合成示例。"
+  },
+  "tasks": [
+    {
+      "id": "render",
+      "title": "镜头渲染",
+      "groups": [
+        {
+          "id": "scene-0",
+          "title": "晨雾",
+          "row_label": "镜头",
+          "column_label": "光位",
+          "kind": "matrix",
+          "rows": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "columns": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06"
+          ],
+          "items": [
+            {
+              "id": "s0-A01",
+              "title": "镜头渲染 · 晨雾 A01",
+              "row": "A",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A02",
+              "title": "镜头渲染 · 晨雾 A02",
+              "row": "A",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A03",
+              "title": "镜头渲染 · 晨雾 A03",
+              "row": "A",
+              "column": "03",
+              "done": 5,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-001",
+                  "device": "west",
+                  "batch": "A03",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · West",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5001,
+                  "last_step": 41,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-A04",
+              "title": "镜头渲染 · 晨雾 A04",
+              "row": "A",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A05",
+              "title": "镜头渲染 · 晨雾 A05",
+              "row": "A",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A06",
+              "title": "镜头渲染 · 晨雾 A06",
+              "row": "A",
+              "column": "06",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-002",
+                  "device": "pool",
+                  "batch": "A06",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Queue · A",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5002,
+                  "last_step": 42,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-B01",
+              "title": "镜头渲染 · 晨雾 B01",
+              "row": "B",
+              "column": "01",
+              "done": 6,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B02",
+              "title": "镜头渲染 · 晨雾 B02",
+              "row": "B",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B03",
+              "title": "镜头渲染 · 晨雾 B03",
+              "row": "B",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B04",
+              "title": "镜头渲染 · 晨雾 B04",
+              "row": "B",
+              "column": "04",
+              "done": 4,
+              "target": 12,
+              "running": 0,
+              "queued": 1,
+              "jobs": [
+                {
+                  "id": "job-003",
+                  "device": "pool",
+                  "batch": "B04",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "queued",
+                  "phase": "渲染",
+                  "location": "Priority"
+                }
+              ]
+            },
+            {
+              "id": "s0-B05",
+              "title": "镜头渲染 · 晨雾 B05",
+              "row": "B",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B06",
+              "title": "镜头渲染 · 晨雾 B06",
+              "row": "B",
+              "column": "06",
+              "done": 9,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C01",
+              "title": "镜头渲染 · 晨雾 C01",
+              "row": "C",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C02",
+              "title": "镜头渲染 · 晨雾 C02",
+              "row": "C",
+              "column": "02",
+              "done": 5,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-004",
+                  "device": "west",
+                  "batch": "C02",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · West",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5004,
+                  "last_step": 44,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-C03",
+              "title": "镜头渲染 · 晨雾 C03",
+              "row": "C",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C04",
+              "title": "镜头渲染 · 晨雾 C04",
+              "row": "C",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C05",
+              "title": "镜头渲染 · 晨雾 C05",
+              "row": "C",
+              "column": "05",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-005",
+                  "device": "pool",
+                  "batch": "C05",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Queue · A",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5005,
+                  "last_step": 45,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-C06",
+              "title": "镜头渲染 · 晨雾 C06",
+              "row": "C",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D01",
+              "title": "镜头渲染 · 晨雾 D01",
+              "row": "D",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D02",
+              "title": "镜头渲染 · 晨雾 D02",
+              "row": "D",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D03",
+              "title": "镜头渲染 · 晨雾 D03",
+              "row": "D",
+              "column": "03",
+              "done": 4,
+              "target": 12,
+              "running": 0,
+              "queued": 1,
+              "jobs": [
+                {
+                  "id": "job-006",
+                  "device": "pool",
+                  "batch": "D03",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "queued",
+                  "phase": "渲染",
+                  "location": "Priority"
+                }
+              ]
+            },
+            {
+              "id": "s0-D04",
+              "title": "镜头渲染 · 晨雾 D04",
+              "row": "D",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D05",
+              "title": "镜头渲染 · 晨雾 D05",
+              "row": "D",
+              "column": "05",
+              "done": 9,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D06",
+              "title": "镜头渲染 · 晨雾 D06",
+              "row": "D",
+              "column": "06",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E01",
+              "title": "镜头渲染 · 晨雾 E01",
+              "row": "E",
+              "column": "01",
+              "done": 5,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-007",
+                  "device": "west",
+                  "batch": "E01",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · West",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5007,
+                  "last_step": 47,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-E02",
+              "title": "镜头渲染 · 晨雾 E02",
+              "row": "E",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E03",
+              "title": "镜头渲染 · 晨雾 E03",
+              "row": "E",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E04",
+              "title": "镜头渲染 · 晨雾 E04",
+              "row": "E",
+              "column": "04",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-008",
+                  "device": "pool",
+                  "batch": "E04",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Queue · A",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5008,
+                  "last_step": 48,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-E05",
+              "title": "镜头渲染 · 晨雾 E05",
+              "row": "E",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E06",
+              "title": "镜头渲染 · 晨雾 E06",
+              "row": "E",
+              "column": "06",
+              "done": 8,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            }
+          ]
+        },
+        {
+          "id": "scene-1",
+          "title": "林间",
+          "row_label": "镜头",
+          "column_label": "光位",
+          "kind": "matrix",
+          "rows": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "columns": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06"
+          ],
+          "items": [
+            {
+              "id": "s1-A01",
+              "title": "镜头渲染 · 林间 A01",
+              "row": "A",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-A02",
+              "title": "镜头渲染 · 林间 A02",
+              "row": "A",
+              "column": "02",
+              "done": 9,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-A03",
+              "title": "镜头渲染 · 林间 A03",
+              "row": "A",
+              "column": "03",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-A04",
+              "title": "镜头渲染 · 林间 A04",
+              "row": "A",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-A05",
+              "title": "镜头渲染 · 林间 A05",
+              "row": "A",
+              "column": "05",
+              "done": 7,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-009",
+                  "device": "east",
+                  "batch": "A05",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · East",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5009,
+                  "last_step": 49,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s1-A06",
+              "title": "镜头渲染 · 林间 A06",
+              "row": "A",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-B01",
+              "title": "镜头渲染 · 林间 B01",
+              "row": "B",
+              "column": "01",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-010",
+                  "device": "west",
+                  "batch": "B01",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · West",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5010,
+                  "last_step": 50,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s1-B02",
+              "title": "镜头渲染 · 林间 B02",
+              "row": "B",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-B03",
+              "title": "镜头渲染 · 林间 B03",
+              "row": "B",
+              "column": "03",
+              "done": 8,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-B04",
+              "title": "镜头渲染 · 林间 B04",
+              "row": "B",
+              "column": "04",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-B05",
+              "title": "镜头渲染 · 林间 B05",
+              "row": "B",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-B06",
+              "title": "镜头渲染 · 林间 B06",
+              "row": "B",
+              "column": "06",
+              "done": 6,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-C01",
+              "title": "镜头渲染 · 林间 C01",
+              "row": "C",
+              "column": "01",
+              "done": 9,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-C02",
+              "title": "镜头渲染 · 林间 C02",
+              "row": "C",
+              "column": "02",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-C03",
+              "title": "镜头渲染 · 林间 C03",
+              "row": "C",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-C04",
+              "title": "镜头渲染 · 林间 C04",
+              "row": "C",
+              "column": "04",
+              "done": 7,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-011",
+                  "device": "pool",
+                  "batch": "C04",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Queue · A",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5011,
+                  "last_step": 51,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s1-C05",
+              "title": "镜头渲染 · 林间 C05",
+              "row": "C",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-C06",
+              "title": "镜头渲染 · 林间 C06",
+              "row": "C",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-D01",
+              "title": "镜头渲染 · 林间 D01",
+              "row": "D",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-D02",
+              "title": "镜头渲染 · 林间 D02",
+              "row": "D",
+              "column": "02",
+              "done": 8,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-D03",
+              "title": "镜头渲染 · 林间 D03",
+              "row": "D",
+              "column": "03",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-D04",
+              "title": "镜头渲染 · 林间 D04",
+              "row": "D",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-D05",
+              "title": "镜头渲染 · 林间 D05",
+              "row": "D",
+              "column": "05",
+              "done": 6,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-D06",
+              "title": "镜头渲染 · 林间 D06",
+              "row": "D",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-E01",
+              "title": "镜头渲染 · 林间 E01",
+              "row": "E",
+              "column": "01",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-E02",
+              "title": "镜头渲染 · 林间 E02",
+              "row": "E",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-E03",
+              "title": "镜头渲染 · 林间 E03",
+              "row": "E",
+              "column": "03",
+              "done": 7,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-012",
+                  "device": "east",
+                  "batch": "E03",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · East",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5012,
+                  "last_step": 52,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s1-E04",
+              "title": "镜头渲染 · 林间 E04",
+              "row": "E",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-E05",
+              "title": "镜头渲染 · 林间 E05",
+              "row": "E",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s1-E06",
+              "title": "镜头渲染 · 林间 E06",
+              "row": "E",
+              "column": "06",
+              "done": 5,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-013",
+                  "device": "west",
+                  "batch": "E06",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · West",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5013,
+                  "last_step": 53,
+                  "target_step": 100
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scene-2",
+          "title": "暮色",
+          "row_label": "镜头",
+          "column_label": "光位",
+          "kind": "matrix",
+          "rows": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "columns": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06"
+          ],
+          "items": [
+            {
+              "id": "s2-A01",
+              "title": "镜头渲染 · 暮色 A01",
+              "row": "A",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-A02",
+              "title": "镜头渲染 · 暮色 A02",
+              "row": "A",
+              "column": "02",
+              "done": 6,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-A03",
+              "title": "镜头渲染 · 暮色 A03",
+              "row": "A",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-A04",
+              "title": "镜头渲染 · 暮色 A04",
+              "row": "A",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-A05",
+              "title": "镜头渲染 · 暮色 A05",
+              "row": "A",
+              "column": "05",
+              "done": 4,
+              "target": 12,
+              "running": 0,
+              "queued": 1,
+              "jobs": [
+                {
+                  "id": "job-014",
+                  "device": "pool",
+                  "batch": "A05",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "queued",
+                  "phase": "渲染",
+                  "location": "Priority"
+                }
+              ]
+            },
+            {
+              "id": "s2-A06",
+              "title": "镜头渲染 · 暮色 A06",
+              "row": "A",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-B01",
+              "title": "镜头渲染 · 暮色 B01",
+              "row": "B",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-B02",
+              "title": "镜头渲染 · 暮色 B02",
+              "row": "B",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-B03",
+              "title": "镜头渲染 · 暮色 B03",
+              "row": "B",
+              "column": "03",
+              "done": 5,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-015",
+                  "device": "east",
+                  "batch": "B03",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · East",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5015,
+                  "last_step": 55,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s2-B04",
+              "title": "镜头渲染 · 暮色 B04",
+              "row": "B",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-B05",
+              "title": "镜头渲染 · 暮色 B05",
+              "row": "B",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-B06",
+              "title": "镜头渲染 · 暮色 B06",
+              "row": "B",
+              "column": "06",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-016",
+                  "device": "west",
+                  "batch": "B06",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · West",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5016,
+                  "last_step": 56,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s2-C01",
+              "title": "镜头渲染 · 暮色 C01",
+              "row": "C",
+              "column": "01",
+              "done": 6,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-C02",
+              "title": "镜头渲染 · 暮色 C02",
+              "row": "C",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-C03",
+              "title": "镜头渲染 · 暮色 C03",
+              "row": "C",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-C04",
+              "title": "镜头渲染 · 暮色 C04",
+              "row": "C",
+              "column": "04",
+              "done": 4,
+              "target": 12,
+              "running": 0,
+              "queued": 1,
+              "jobs": [
+                {
+                  "id": "job-017",
+                  "device": "pool",
+                  "batch": "C04",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "queued",
+                  "phase": "渲染",
+                  "location": "Priority"
+                }
+              ]
+            },
+            {
+              "id": "s2-C05",
+              "title": "镜头渲染 · 暮色 C05",
+              "row": "C",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-C06",
+              "title": "镜头渲染 · 暮色 C06",
+              "row": "C",
+              "column": "06",
+              "done": 9,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-D01",
+              "title": "镜头渲染 · 暮色 D01",
+              "row": "D",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-D02",
+              "title": "镜头渲染 · 暮色 D02",
+              "row": "D",
+              "column": "02",
+              "done": 5,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-018",
+                  "device": "east",
+                  "batch": "D02",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · East",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5018,
+                  "last_step": 58,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s2-D03",
+              "title": "镜头渲染 · 暮色 D03",
+              "row": "D",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-D04",
+              "title": "镜头渲染 · 暮色 D04",
+              "row": "D",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-D05",
+              "title": "镜头渲染 · 暮色 D05",
+              "row": "D",
+              "column": "05",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-019",
+                  "device": "west",
+                  "batch": "D05",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · West",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5019,
+                  "last_step": 59,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s2-D06",
+              "title": "镜头渲染 · 暮色 D06",
+              "row": "D",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-E01",
+              "title": "镜头渲染 · 暮色 E01",
+              "row": "E",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-E02",
+              "title": "镜头渲染 · 暮色 E02",
+              "row": "E",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-E03",
+              "title": "镜头渲染 · 暮色 E03",
+              "row": "E",
+              "column": "03",
+              "done": 4,
+              "target": 12,
+              "running": 0,
+              "queued": 1,
+              "jobs": [
+                {
+                  "id": "job-020",
+                  "device": "pool",
+                  "batch": "E03",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "queued",
+                  "phase": "渲染",
+                  "location": "Priority"
+                }
+              ]
+            },
+            {
+              "id": "s2-E04",
+              "title": "镜头渲染 · 暮色 E04",
+              "row": "E",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-E05",
+              "title": "镜头渲染 · 暮色 E05",
+              "row": "E",
+              "column": "05",
+              "done": 9,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s2-E06",
+              "title": "镜头渲染 · 暮色 E06",
+              "row": "E",
+              "column": "06",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            }
+          ]
+        },
+        {
+          "id": "scene-3",
+          "title": "夜航",
+          "row_label": "镜头",
+          "column_label": "光位",
+          "kind": "matrix",
+          "rows": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "columns": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06"
+          ],
+          "items": [
+            {
+              "id": "s3-A01",
+              "title": "镜头渲染 · 夜航 A01",
+              "row": "A",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-A02",
+              "title": "镜头渲染 · 夜航 A02",
+              "row": "A",
+              "column": "02",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-021",
+                  "device": "east",
+                  "batch": "A02",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · East",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5021,
+                  "last_step": 61,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s3-A03",
+              "title": "镜头渲染 · 夜航 A03",
+              "row": "A",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-A04",
+              "title": "镜头渲染 · 夜航 A04",
+              "row": "A",
+              "column": "04",
+              "done": 8,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-A05",
+              "title": "镜头渲染 · 夜航 A05",
+              "row": "A",
+              "column": "05",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-A06",
+              "title": "镜头渲染 · 夜航 A06",
+              "row": "A",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-B01",
+              "title": "镜头渲染 · 夜航 B01",
+              "row": "B",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-B02",
+              "title": "镜头渲染 · 夜航 B02",
+              "row": "B",
+              "column": "02",
+              "done": 9,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-B03",
+              "title": "镜头渲染 · 夜航 B03",
+              "row": "B",
+              "column": "03",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-B04",
+              "title": "镜头渲染 · 夜航 B04",
+              "row": "B",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-B05",
+              "title": "镜头渲染 · 夜航 B05",
+              "row": "B",
+              "column": "05",
+              "done": 7,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-022",
+                  "device": "west",
+                  "batch": "B05",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · West",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5022,
+                  "last_step": 62,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s3-B06",
+              "title": "镜头渲染 · 夜航 B06",
+              "row": "B",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-C01",
+              "title": "镜头渲染 · 夜航 C01",
+              "row": "C",
+              "column": "01",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-023",
+                  "device": "pool",
+                  "batch": "C01",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Queue · A",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5023,
+                  "last_step": 63,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s3-C02",
+              "title": "镜头渲染 · 夜航 C02",
+              "row": "C",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-C03",
+              "title": "镜头渲染 · 夜航 C03",
+              "row": "C",
+              "column": "03",
+              "done": 8,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-C04",
+              "title": "镜头渲染 · 夜航 C04",
+              "row": "C",
+              "column": "04",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-C05",
+              "title": "镜头渲染 · 夜航 C05",
+              "row": "C",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-C06",
+              "title": "镜头渲染 · 夜航 C06",
+              "row": "C",
+              "column": "06",
+              "done": 6,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-D01",
+              "title": "镜头渲染 · 夜航 D01",
+              "row": "D",
+              "column": "01",
+              "done": 9,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-D02",
+              "title": "镜头渲染 · 夜航 D02",
+              "row": "D",
+              "column": "02",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-D03",
+              "title": "镜头渲染 · 夜航 D03",
+              "row": "D",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-D04",
+              "title": "镜头渲染 · 夜航 D04",
+              "row": "D",
+              "column": "04",
+              "done": 7,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-024",
+                  "device": "east",
+                  "batch": "D04",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · East",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5024,
+                  "last_step": 64,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s3-D05",
+              "title": "镜头渲染 · 夜航 D05",
+              "row": "D",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-D06",
+              "title": "镜头渲染 · 夜航 D06",
+              "row": "D",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-E01",
+              "title": "镜头渲染 · 夜航 E01",
+              "row": "E",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-E02",
+              "title": "镜头渲染 · 夜航 E02",
+              "row": "E",
+              "column": "02",
+              "done": 8,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-E03",
+              "title": "镜头渲染 · 夜航 E03",
+              "row": "E",
+              "column": "03",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-E04",
+              "title": "镜头渲染 · 夜航 E04",
+              "row": "E",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-E05",
+              "title": "镜头渲染 · 夜航 E05",
+              "row": "E",
+              "column": "05",
+              "done": 6,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s3-E06",
+              "title": "镜头渲染 · 夜航 E06",
+              "row": "E",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            }
+          ]
+        }
+      ],
+      "archived": false,
+      "unit_label": "帧",
+      "history": [
+        {
+          "at": "2026-06-14T04:45:00Z",
+          "done": 28
+        },
+        {
+          "at": "2026-06-14T05:00:00Z",
+          "done": 69
+        },
+        {
+          "at": "2026-06-14T05:15:00Z",
+          "done": 117
+        },
+        {
+          "at": "2026-06-14T05:30:00Z",
+          "done": 169
+        },
+        {
+          "at": "2026-06-14T05:45:00Z",
+          "done": 226
+        },
+        {
+          "at": "2026-06-14T06:00:00Z",
+          "done": 287
+        },
+        {
+          "at": "2026-06-14T06:15:00Z",
+          "done": 351
+        },
+        {
+          "at": "2026-06-14T06:30:00Z",
+          "done": 417
+        },
+        {
+          "at": "2026-06-14T06:45:00Z",
+          "done": 486
+        },
+        {
+          "at": "2026-06-14T07:00:00Z",
+          "done": 557
+        },
+        {
+          "at": "2026-06-14T07:15:00Z",
+          "done": 631
+        },
+        {
+          "at": "2026-06-14T07:30:00Z",
+          "done": 707
+        },
+        {
+          "at": "2026-06-14T07:45:00Z",
+          "done": 784
+        },
+        {
+          "at": "2026-06-14T08:00:00Z",
+          "done": 863
+        },
+        {
+          "at": "2026-06-14T08:15:00Z",
+          "done": 944
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "title": "材质对照",
+      "groups": [
+        {
+          "id": "scene-0",
+          "title": "晨雾",
+          "row_label": "镜头",
+          "column_label": "光位",
+          "kind": "matrix",
+          "rows": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "columns": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06"
+          ],
+          "items": [
+            {
+              "id": "s0-A01",
+              "title": "材质对照 · 晨雾 A01",
+              "row": "A",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A02",
+              "title": "材质对照 · 晨雾 A02",
+              "row": "A",
+              "column": "02",
+              "done": 6,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A03",
+              "title": "材质对照 · 晨雾 A03",
+              "row": "A",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A04",
+              "title": "材质对照 · 晨雾 A04",
+              "row": "A",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A05",
+              "title": "材质对照 · 晨雾 A05",
+              "row": "A",
+              "column": "05",
+              "done": 4,
+              "target": 12,
+              "running": 0,
+              "queued": 1,
+              "jobs": [
+                {
+                  "id": "job-025",
+                  "device": "pool",
+                  "batch": "A05",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "queued",
+                  "phase": "渲染",
+                  "location": "Priority"
+                }
+              ]
+            },
+            {
+              "id": "s0-A06",
+              "title": "材质对照 · 晨雾 A06",
+              "row": "A",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B01",
+              "title": "材质对照 · 晨雾 B01",
+              "row": "B",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B02",
+              "title": "材质对照 · 晨雾 B02",
+              "row": "B",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B03",
+              "title": "材质对照 · 晨雾 B03",
+              "row": "B",
+              "column": "03",
+              "done": 5,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-026",
+                  "device": "pool",
+                  "batch": "B03",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Queue · A",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5026,
+                  "last_step": 66,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-B04",
+              "title": "材质对照 · 晨雾 B04",
+              "row": "B",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B05",
+              "title": "材质对照 · 晨雾 B05",
+              "row": "B",
+              "column": "05",
+              "done": 10,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B06",
+              "title": "材质对照 · 晨雾 B06",
+              "row": "B",
+              "column": "06",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-027",
+                  "device": "east",
+                  "batch": "B06",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · East",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5027,
+                  "last_step": 67,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-C01",
+              "title": "材质对照 · 晨雾 C01",
+              "row": "C",
+              "column": "01",
+              "done": 6,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C02",
+              "title": "材质对照 · 晨雾 C02",
+              "row": "C",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C03",
+              "title": "材质对照 · 晨雾 C03",
+              "row": "C",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C04",
+              "title": "材质对照 · 晨雾 C04",
+              "row": "C",
+              "column": "04",
+              "done": 4,
+              "target": 12,
+              "running": 0,
+              "queued": 1,
+              "jobs": [
+                {
+                  "id": "job-028",
+                  "device": "pool",
+                  "batch": "C04",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "queued",
+                  "phase": "渲染",
+                  "location": "Priority"
+                }
+              ]
+            },
+            {
+              "id": "s0-C05",
+              "title": "材质对照 · 晨雾 C05",
+              "row": "C",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C06",
+              "title": "材质对照 · 晨雾 C06",
+              "row": "C",
+              "column": "06",
+              "done": 9,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D01",
+              "title": "材质对照 · 晨雾 D01",
+              "row": "D",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D02",
+              "title": "材质对照 · 晨雾 D02",
+              "row": "D",
+              "column": "02",
+              "done": 5,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-029",
+                  "device": "pool",
+                  "batch": "D02",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Queue · A",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5029,
+                  "last_step": 69,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-D03",
+              "title": "材质对照 · 晨雾 D03",
+              "row": "D",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D04",
+              "title": "材质对照 · 晨雾 D04",
+              "row": "D",
+              "column": "04",
+              "done": 10,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D05",
+              "title": "材质对照 · 晨雾 D05",
+              "row": "D",
+              "column": "05",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-030",
+                  "device": "east",
+                  "batch": "D05",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · East",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5030,
+                  "last_step": 70,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-D06",
+              "title": "材质对照 · 晨雾 D06",
+              "row": "D",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E01",
+              "title": "材质对照 · 晨雾 E01",
+              "row": "E",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E02",
+              "title": "材质对照 · 晨雾 E02",
+              "row": "E",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E03",
+              "title": "材质对照 · 晨雾 E03",
+              "row": "E",
+              "column": "03",
+              "done": 4,
+              "target": 12,
+              "running": 0,
+              "queued": 1,
+              "jobs": [
+                {
+                  "id": "job-031",
+                  "device": "pool",
+                  "batch": "E03",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "queued",
+                  "phase": "渲染",
+                  "location": "Priority"
+                }
+              ]
+            },
+            {
+              "id": "s0-E04",
+              "title": "材质对照 · 晨雾 E04",
+              "row": "E",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E05",
+              "title": "材质对照 · 晨雾 E05",
+              "row": "E",
+              "column": "05",
+              "done": 9,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E06",
+              "title": "材质对照 · 晨雾 E06",
+              "row": "E",
+              "column": "06",
+              "done": 0,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            }
+          ]
+        }
+      ],
+      "archived": false,
+      "unit_label": "帧",
+      "history": [
+        {
+          "at": "2026-06-14T04:45:00Z",
+          "done": 7
+        },
+        {
+          "at": "2026-06-14T05:00:00Z",
+          "done": 18
+        },
+        {
+          "at": "2026-06-14T05:15:00Z",
+          "done": 31
+        },
+        {
+          "at": "2026-06-14T05:30:00Z",
+          "done": 45
+        },
+        {
+          "at": "2026-06-14T05:45:00Z",
+          "done": 60
+        },
+        {
+          "at": "2026-06-14T06:00:00Z",
+          "done": 75
+        },
+        {
+          "at": "2026-06-14T06:15:00Z",
+          "done": 92
+        },
+        {
+          "at": "2026-06-14T06:30:00Z",
+          "done": 110
+        },
+        {
+          "at": "2026-06-14T06:45:00Z",
+          "done": 128
+        },
+        {
+          "at": "2026-06-14T07:00:00Z",
+          "done": 147
+        },
+        {
+          "at": "2026-06-14T07:15:00Z",
+          "done": 166
+        },
+        {
+          "at": "2026-06-14T07:30:00Z",
+          "done": 186
+        },
+        {
+          "at": "2026-06-14T07:45:00Z",
+          "done": 206
+        },
+        {
+          "at": "2026-06-14T08:00:00Z",
+          "done": 227
+        },
+        {
+          "at": "2026-06-14T08:15:00Z",
+          "done": 248
+        }
+      ]
+    },
+    {
+      "id": "colour",
+      "title": "色彩校验",
+      "groups": [
+        {
+          "id": "scene-0",
+          "title": "晨雾",
+          "row_label": "镜头",
+          "column_label": "光位",
+          "kind": "matrix",
+          "rows": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "columns": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06"
+          ],
+          "items": [
+            {
+              "id": "s0-A01",
+              "title": "色彩校验 · 晨雾 A01",
+              "row": "A",
+              "column": "01",
+              "done": 7,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-032",
+                  "device": "pool",
+                  "batch": "A01",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Queue · A",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5032,
+                  "last_step": 72,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-A02",
+              "title": "色彩校验 · 晨雾 A02",
+              "row": "A",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A03",
+              "title": "色彩校验 · 晨雾 A03",
+              "row": "A",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A04",
+              "title": "色彩校验 · 晨雾 A04",
+              "row": "A",
+              "column": "04",
+              "done": 5,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-033",
+                  "device": "east",
+                  "batch": "A04",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · East",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5033,
+                  "last_step": 73,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-A05",
+              "title": "色彩校验 · 晨雾 A05",
+              "row": "A",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A06",
+              "title": "色彩校验 · 晨雾 A06",
+              "row": "A",
+              "column": "06",
+              "done": 10,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B01",
+              "title": "色彩校验 · 晨雾 B01",
+              "row": "B",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B02",
+              "title": "色彩校验 · 晨雾 B02",
+              "row": "B",
+              "column": "02",
+              "done": 6,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B03",
+              "title": "色彩校验 · 晨雾 B03",
+              "row": "B",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B04",
+              "title": "色彩校验 · 晨雾 B04",
+              "row": "B",
+              "column": "04",
+              "done": 11,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B05",
+              "title": "色彩校验 · 晨雾 B05",
+              "row": "B",
+              "column": "05",
+              "done": 4,
+              "target": 12,
+              "running": 0,
+              "queued": 1,
+              "jobs": [
+                {
+                  "id": "job-034",
+                  "device": "pool",
+                  "batch": "B05",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "queued",
+                  "phase": "渲染",
+                  "location": "Priority"
+                }
+              ]
+            },
+            {
+              "id": "s0-B06",
+              "title": "色彩校验 · 晨雾 B06",
+              "row": "B",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C01",
+              "title": "色彩校验 · 晨雾 C01",
+              "row": "C",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C02",
+              "title": "色彩校验 · 晨雾 C02",
+              "row": "C",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C03",
+              "title": "色彩校验 · 晨雾 C03",
+              "row": "C",
+              "column": "03",
+              "done": 5,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-035",
+                  "device": "pool",
+                  "batch": "C03",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Queue · A",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5035,
+                  "last_step": 75,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-C04",
+              "title": "色彩校验 · 晨雾 C04",
+              "row": "C",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C05",
+              "title": "色彩校验 · 晨雾 C05",
+              "row": "C",
+              "column": "05",
+              "done": 10,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C06",
+              "title": "色彩校验 · 晨雾 C06",
+              "row": "C",
+              "column": "06",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-036",
+                  "device": "east",
+                  "batch": "C06",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · East",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5036,
+                  "last_step": 76,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-D01",
+              "title": "色彩校验 · 晨雾 D01",
+              "row": "D",
+              "column": "01",
+              "done": 6,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D02",
+              "title": "色彩校验 · 晨雾 D02",
+              "row": "D",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D03",
+              "title": "色彩校验 · 晨雾 D03",
+              "row": "D",
+              "column": "03",
+              "done": 11,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D04",
+              "title": "色彩校验 · 晨雾 D04",
+              "row": "D",
+              "column": "04",
+              "done": 4,
+              "target": 12,
+              "running": 0,
+              "queued": 1,
+              "jobs": [
+                {
+                  "id": "job-037",
+                  "device": "pool",
+                  "batch": "D04",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "queued",
+                  "phase": "渲染",
+                  "location": "Priority"
+                }
+              ]
+            },
+            {
+              "id": "s0-D05",
+              "title": "色彩校验 · 晨雾 D05",
+              "row": "D",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D06",
+              "title": "色彩校验 · 晨雾 D06",
+              "row": "D",
+              "column": "06",
+              "done": 9,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E01",
+              "title": "色彩校验 · 晨雾 E01",
+              "row": "E",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E02",
+              "title": "色彩校验 · 晨雾 E02",
+              "row": "E",
+              "column": "02",
+              "done": 5,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-038",
+                  "device": "pool",
+                  "batch": "E02",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Queue · A",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5038,
+                  "last_step": 78,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-E03",
+              "title": "色彩校验 · 晨雾 E03",
+              "row": "E",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E04",
+              "title": "色彩校验 · 晨雾 E04",
+              "row": "E",
+              "column": "04",
+              "done": 10,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E05",
+              "title": "色彩校验 · 晨雾 E05",
+              "row": "E",
+              "column": "05",
+              "done": 3,
+              "target": 12,
+              "running": 1,
+              "queued": 0,
+              "jobs": [
+                {
+                  "id": "job-039",
+                  "device": "east",
+                  "batch": "E05",
+                  "submitted_at": "2026-06-14T08:05:00Z",
+                  "status": "running",
+                  "phase": "渲染",
+                  "location": "Studio · East",
+                  "started_at": "2026-06-14T08:18:00Z",
+                  "elapsed": "00:12:00",
+                  "pid": 5039,
+                  "last_step": 79,
+                  "target_step": 100
+                }
+              ]
+            },
+            {
+              "id": "s0-E06",
+              "title": "色彩校验 · 晨雾 E06",
+              "row": "E",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            }
+          ]
+        }
+      ],
+      "archived": false,
+      "unit_label": "帧",
+      "history": [
+        {
+          "at": "2026-06-14T04:45:00Z",
+          "done": 8
+        },
+        {
+          "at": "2026-06-14T05:00:00Z",
+          "done": 19
+        },
+        {
+          "at": "2026-06-14T05:15:00Z",
+          "done": 31
+        },
+        {
+          "at": "2026-06-14T05:30:00Z",
+          "done": 46
+        },
+        {
+          "at": "2026-06-14T05:45:00Z",
+          "done": 61
+        },
+        {
+          "at": "2026-06-14T06:00:00Z",
+          "done": 77
+        },
+        {
+          "at": "2026-06-14T06:15:00Z",
+          "done": 95
+        },
+        {
+          "at": "2026-06-14T06:30:00Z",
+          "done": 112
+        },
+        {
+          "at": "2026-06-14T06:45:00Z",
+          "done": 131
+        },
+        {
+          "at": "2026-06-14T07:00:00Z",
+          "done": 150
+        },
+        {
+          "at": "2026-06-14T07:15:00Z",
+          "done": 170
+        },
+        {
+          "at": "2026-06-14T07:30:00Z",
+          "done": 191
+        },
+        {
+          "at": "2026-06-14T07:45:00Z",
+          "done": 211
+        },
+        {
+          "at": "2026-06-14T08:00:00Z",
+          "done": 233
+        },
+        {
+          "at": "2026-06-14T08:15:00Z",
+          "done": 255
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "构图预演",
+      "groups": [
+        {
+          "id": "scene-0",
+          "title": "晨雾",
+          "row_label": "镜头",
+          "column_label": "光位",
+          "kind": "matrix",
+          "rows": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "columns": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06"
+          ],
+          "items": [
+            {
+              "id": "s0-A01",
+              "title": "构图预演 · 晨雾 A01",
+              "row": "A",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A02",
+              "title": "构图预演 · 晨雾 A02",
+              "row": "A",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A03",
+              "title": "构图预演 · 晨雾 A03",
+              "row": "A",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A04",
+              "title": "构图预演 · 晨雾 A04",
+              "row": "A",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A05",
+              "title": "构图预演 · 晨雾 A05",
+              "row": "A",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-A06",
+              "title": "构图预演 · 晨雾 A06",
+              "row": "A",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B01",
+              "title": "构图预演 · 晨雾 B01",
+              "row": "B",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B02",
+              "title": "构图预演 · 晨雾 B02",
+              "row": "B",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B03",
+              "title": "构图预演 · 晨雾 B03",
+              "row": "B",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B04",
+              "title": "构图预演 · 晨雾 B04",
+              "row": "B",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B05",
+              "title": "构图预演 · 晨雾 B05",
+              "row": "B",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-B06",
+              "title": "构图预演 · 晨雾 B06",
+              "row": "B",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C01",
+              "title": "构图预演 · 晨雾 C01",
+              "row": "C",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C02",
+              "title": "构图预演 · 晨雾 C02",
+              "row": "C",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C03",
+              "title": "构图预演 · 晨雾 C03",
+              "row": "C",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C04",
+              "title": "构图预演 · 晨雾 C04",
+              "row": "C",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C05",
+              "title": "构图预演 · 晨雾 C05",
+              "row": "C",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-C06",
+              "title": "构图预演 · 晨雾 C06",
+              "row": "C",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D01",
+              "title": "构图预演 · 晨雾 D01",
+              "row": "D",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D02",
+              "title": "构图预演 · 晨雾 D02",
+              "row": "D",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D03",
+              "title": "构图预演 · 晨雾 D03",
+              "row": "D",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D04",
+              "title": "构图预演 · 晨雾 D04",
+              "row": "D",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D05",
+              "title": "构图预演 · 晨雾 D05",
+              "row": "D",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-D06",
+              "title": "构图预演 · 晨雾 D06",
+              "row": "D",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E01",
+              "title": "构图预演 · 晨雾 E01",
+              "row": "E",
+              "column": "01",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E02",
+              "title": "构图预演 · 晨雾 E02",
+              "row": "E",
+              "column": "02",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E03",
+              "title": "构图预演 · 晨雾 E03",
+              "row": "E",
+              "column": "03",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E04",
+              "title": "构图预演 · 晨雾 E04",
+              "row": "E",
+              "column": "04",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E05",
+              "title": "构图预演 · 晨雾 E05",
+              "row": "E",
+              "column": "05",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            },
+            {
+              "id": "s0-E06",
+              "title": "构图预演 · 晨雾 E06",
+              "row": "E",
+              "column": "06",
+              "done": 12,
+              "target": 12,
+              "running": 0,
+              "queued": 0
+            }
+          ]
+        }
+      ],
+      "archived": true,
+      "unit_label": "帧",
+      "history": [
+        {
+          "at": "2026-06-14T04:45:00Z",
+          "done": 10
+        },
+        {
+          "at": "2026-06-14T05:00:00Z",
+          "done": 24
+        },
+        {
+          "at": "2026-06-14T05:15:00Z",
+          "done": 41
+        },
+        {
+          "at": "2026-06-14T05:30:00Z",
+          "done": 59
+        },
+        {
+          "at": "2026-06-14T05:45:00Z",
+          "done": 79
+        },
+        {
+          "at": "2026-06-14T06:00:00Z",
+          "done": 101
+        },
+        {
+          "at": "2026-06-14T06:15:00Z",
+          "done": 123
+        },
+        {
+          "at": "2026-06-14T06:30:00Z",
+          "done": 146
+        },
+        {
+          "at": "2026-06-14T06:45:00Z",
+          "done": 170
+        },
+        {
+          "at": "2026-06-14T07:00:00Z",
+          "done": 195
+        },
+        {
+          "at": "2026-06-14T07:15:00Z",
+          "done": 221
+        },
+        {
+          "at": "2026-06-14T07:30:00Z",
+          "done": 248
+        },
+        {
+          "at": "2026-06-14T07:45:00Z",
+          "done": 275
+        },
+        {
+          "at": "2026-06-14T08:00:00Z",
+          "done": 303
+        },
+        {
+          "at": "2026-06-14T08:15:00Z",
+          "done": 331
+        }
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "id": "pool",
+      "title": "Queue · A",
+      "kind": "Slurm",
+      "connection": "reported",
+      "route": "渲染队列",
+      "running_jobs": 10,
+      "queued": 10,
+      "scheduler_history": [
+        {
+          "observed_at": "2026-06-14T08:20:00Z",
+          "running": 10,
+          "queued": 10
+        },
+        {
+          "observed_at": "2026-06-14T08:20:30Z",
+          "running": 6,
+          "queued": 13
+        },
+        {
+          "observed_at": "2026-06-14T08:21:00Z",
+          "running": 7,
+          "queued": 12
+        },
+        {
+          "observed_at": "2026-06-14T08:21:30Z",
+          "running": 8,
+          "queued": 11
+        },
+        {
+          "observed_at": "2026-06-14T08:22:00Z",
+          "running": 9,
+          "queued": 10
+        },
+        {
+          "observed_at": "2026-06-14T08:22:30Z",
+          "running": 10,
+          "queued": 13
+        },
+        {
+          "observed_at": "2026-06-14T08:23:00Z",
+          "running": 6,
+          "queued": 12
+        },
+        {
+          "observed_at": "2026-06-14T08:23:30Z",
+          "running": 7,
+          "queued": 11
+        },
+        {
+          "observed_at": "2026-06-14T08:24:00Z",
+          "running": 8,
+          "queued": 10
+        },
+        {
+          "observed_at": "2026-06-14T08:24:30Z",
+          "running": 9,
+          "queued": 13
+        },
+        {
+          "observed_at": "2026-06-14T08:25:00Z",
+          "running": 10,
+          "queued": 12
+        },
+        {
+          "observed_at": "2026-06-14T08:25:30Z",
+          "running": 6,
+          "queued": 11
+        },
+        {
+          "observed_at": "2026-06-14T08:26:00Z",
+          "running": 7,
+          "queued": 10
+        },
+        {
+          "observed_at": "2026-06-14T08:26:30Z",
+          "running": 8,
+          "queued": 13
+        },
+        {
+          "observed_at": "2026-06-14T08:27:00Z",
+          "running": 9,
+          "queued": 12
+        },
+        {
+          "observed_at": "2026-06-14T08:27:30Z",
+          "running": 10,
+          "queued": 11
+        },
+        {
+          "observed_at": "2026-06-14T08:28:00Z",
+          "running": 6,
+          "queued": 10
+        },
+        {
+          "observed_at": "2026-06-14T08:28:30Z",
+          "running": 7,
+          "queued": 13
+        },
+        {
+          "observed_at": "2026-06-14T08:29:00Z",
+          "running": 8,
+          "queued": 12
+        },
+        {
+          "observed_at": "2026-06-14T08:29:30Z",
+          "running": 9,
+          "queued": 11
+        },
+        {
+          "observed_at": "2026-06-14T08:30:00Z",
+          "running": 10,
+          "queued": 10
+        }
+      ]
+    },
+    {
+      "id": "east",
+      "title": "Studio · East",
+      "kind": "Studio",
+      "connection": "reported",
+      "route": "合成采样",
+      "telemetry": {
+        "cpu_model": "16-core worker",
+        "logical_cpus": 16,
+        "cpu_percent": 66,
+        "per_cpu_percent": [
+          62.5,
+          63.5,
+          64.5,
+          65.5,
+          66.5,
+          67.5,
+          68.5,
+          69.5,
+          62.5,
+          63.5,
+          64.5,
+          65.5,
+          66.5,
+          67.5,
+          68.5,
+          69.5
+        ],
+        "load_avg": [
+          8.6,
+          8.3,
+          7.1
+        ],
+        "memory": {
+          "used_bytes": 23622320128,
+          "total_bytes": 68719476736
+        },
+        "disk": {
+          "used_bytes": 472446402560,
+          "total_bytes": 1099511627776
+        },
+        "network_io": {
+          "interface": "demo0",
+          "rx_bytes_s": 4023000,
+          "tx_bytes_s": 678900
+        },
+        "gpus": [
+          {
+            "name": "GPU 0",
+            "percent": 89,
+            "memory_used_bytes": 12884901888,
+            "memory_total_bytes": 25769803776
+          }
+        ],
+        "history": [
+          {
+            "observed_at": "2026-06-14T08:20:00Z",
+            "cpu_percent": 65.9,
+            "gpu_percent": 89.0
+          },
+          {
+            "observed_at": "2026-06-14T08:20:30Z",
+            "cpu_percent": 62.4,
+            "gpu_percent": 87.1
+          },
+          {
+            "observed_at": "2026-06-14T08:21:00Z",
+            "cpu_percent": 59.3,
+            "gpu_percent": 82.5
+          },
+          {
+            "observed_at": "2026-06-14T08:21:30Z",
+            "cpu_percent": 60.0,
+            "gpu_percent": 82.1
+          },
+          {
+            "observed_at": "2026-06-14T08:22:00Z",
+            "cpu_percent": 64.4,
+            "gpu_percent": 87.3
+          },
+          {
+            "observed_at": "2026-06-14T08:22:30Z",
+            "cpu_percent": 69.2,
+            "gpu_percent": 91.6
+          },
+          {
+            "observed_at": "2026-06-14T08:23:00Z",
+            "cpu_percent": 70.3,
+            "gpu_percent": 90.1
+          },
+          {
+            "observed_at": "2026-06-14T08:23:30Z",
+            "cpu_percent": 67.6,
+            "gpu_percent": 86.7
+          },
+          {
+            "observed_at": "2026-06-14T08:24:00Z",
+            "cpu_percent": 64.3,
+            "gpu_percent": 87.9
+          },
+          {
+            "observed_at": "2026-06-14T08:24:30Z",
+            "cpu_percent": 64.3,
+            "gpu_percent": 93.6
+          },
+          {
+            "observed_at": "2026-06-14T08:25:00Z",
+            "cpu_percent": 68.2,
+            "gpu_percent": 96.6
+          },
+          {
+            "observed_at": "2026-06-14T08:25:30Z",
+            "cpu_percent": 72.9,
+            "gpu_percent": 93.5
+          },
+          {
+            "observed_at": "2026-06-14T08:26:00Z",
+            "cpu_percent": 74.4,
+            "gpu_percent": 89.3
+          },
+          {
+            "observed_at": "2026-06-14T08:26:30Z",
+            "cpu_percent": 71.6,
+            "gpu_percent": 90.1
+          },
+          {
+            "observed_at": "2026-06-14T08:27:00Z",
+            "cpu_percent": 67.5,
+            "gpu_percent": 94.2
+          },
+          {
+            "observed_at": "2026-06-14T08:27:30Z",
+            "cpu_percent": 66.1,
+            "gpu_percent": 94.7
+          },
+          {
+            "observed_at": "2026-06-14T08:28:00Z",
+            "cpu_percent": 68.7,
+            "gpu_percent": 89.5
+          },
+          {
+            "observed_at": "2026-06-14T08:28:30Z",
+            "cpu_percent": 72.8,
+            "gpu_percent": 84.7
+          },
+          {
+            "observed_at": "2026-06-14T08:29:00Z",
+            "cpu_percent": 74.1,
+            "gpu_percent": 85.7
+          },
+          {
+            "observed_at": "2026-06-14T08:29:30Z",
+            "cpu_percent": 71.0,
+            "gpu_percent": 89.4
+          },
+          {
+            "observed_at": "2026-06-14T08:30:00Z",
+            "cpu_percent": 66.0,
+            "gpu_percent": 89.0
+          }
+        ],
+        "processes": [
+          {
+            "name": "renderer",
+            "pid": 810,
+            "cpu_percent": 264,
+            "rss_bytes": 3221225472
+          },
+          {
+            "name": "renderer",
+            "pid": 811,
+            "cpu_percent": 261,
+            "rss_bytes": 3221225472
+          },
+          {
+            "name": "renderer",
+            "pid": 812,
+            "cpu_percent": 258,
+            "rss_bytes": 3221225472
+          }
+        ]
+      },
+      "running_jobs": 11
+    },
+    {
+      "id": "west",
+      "title": "Studio · West",
+      "kind": "Studio",
+      "connection": "reported",
+      "route": "合成采样",
+      "telemetry": {
+        "cpu_model": "16-core worker",
+        "logical_cpus": 16,
+        "cpu_percent": 48,
+        "per_cpu_percent": [
+          44.5,
+          45.5,
+          46.5,
+          47.5,
+          48.5,
+          49.5,
+          50.5,
+          51.5,
+          44.5,
+          45.5,
+          46.5,
+          47.5,
+          48.5,
+          49.5,
+          50.5,
+          51.5
+        ],
+        "load_avg": [
+          8.6,
+          8.3,
+          7.1
+        ],
+        "memory": {
+          "used_bytes": 23622320128,
+          "total_bytes": 68719476736
+        },
+        "disk": {
+          "used_bytes": 472446402560,
+          "total_bytes": 1099511627776
+        },
+        "network_io": {
+          "interface": "demo0",
+          "rx_bytes_s": 4023000,
+          "tx_bytes_s": 678900
+        },
+        "gpus": [
+          {
+            "name": "GPU 0",
+            "percent": 72,
+            "memory_used_bytes": 12884901888,
+            "memory_total_bytes": 25769803776
+          }
+        ],
+        "history": [
+          {
+            "observed_at": "2026-06-14T08:20:00Z",
+            "cpu_percent": 52.4,
+            "gpu_percent": 69.9
+          },
+          {
+            "observed_at": "2026-06-14T08:20:30Z",
+            "cpu_percent": 56.3,
+            "gpu_percent": 75.9
+          },
+          {
+            "observed_at": "2026-06-14T08:21:00Z",
+            "cpu_percent": 56.0,
+            "gpu_percent": 78.5
+          },
+          {
+            "observed_at": "2026-06-14T08:21:30Z",
+            "cpu_percent": 52.1,
+            "gpu_percent": 75.3
+          },
+          {
+            "observed_at": "2026-06-14T08:22:00Z",
+            "cpu_percent": 48.5,
+            "gpu_percent": 72.0
+          },
+          {
+            "observed_at": "2026-06-14T08:22:30Z",
+            "cpu_percent": 48.5,
+            "gpu_percent": 74.0
+          },
+          {
+            "observed_at": "2026-06-14T08:23:00Z",
+            "cpu_percent": 52.0,
+            "gpu_percent": 78.6
+          },
+          {
+            "observed_at": "2026-06-14T08:23:30Z",
+            "cpu_percent": 55.4,
+            "gpu_percent": 78.6
+          },
+          {
+            "observed_at": "2026-06-14T08:24:00Z",
+            "cpu_percent": 55.0,
+            "gpu_percent": 73.3
+          },
+          {
+            "observed_at": "2026-06-14T08:24:30Z",
+            "cpu_percent": 50.7,
+            "gpu_percent": 69.2
+          },
+          {
+            "observed_at": "2026-06-14T08:25:00Z",
+            "cpu_percent": 46.0,
+            "gpu_percent": 70.8
+          },
+          {
+            "observed_at": "2026-06-14T08:25:30Z",
+            "cpu_percent": 44.7,
+            "gpu_percent": 74.2
+          },
+          {
+            "observed_at": "2026-06-14T08:26:00Z",
+            "cpu_percent": 47.3,
+            "gpu_percent": 72.7
+          },
+          {
+            "observed_at": "2026-06-14T08:26:30Z",
+            "cpu_percent": 50.6,
+            "gpu_percent": 67.1
+          },
+          {
+            "observed_at": "2026-06-14T08:27:00Z",
+            "cpu_percent": 50.8,
+            "gpu_percent": 64.3
+          },
+          {
+            "observed_at": "2026-06-14T08:27:30Z",
+            "cpu_percent": 46.8,
+            "gpu_percent": 67.7
+          },
+          {
+            "observed_at": "2026-06-14T08:28:00Z",
+            "cpu_percent": 41.9,
+            "gpu_percent": 71.9
+          },
+          {
+            "observed_at": "2026-06-14T08:28:30Z",
+            "cpu_percent": 40.1,
+            "gpu_percent": 70.9
+          },
+          {
+            "observed_at": "2026-06-14T08:29:00Z",
+            "cpu_percent": 42.6,
+            "gpu_percent": 66.8
+          },
+          {
+            "observed_at": "2026-06-14T08:29:30Z",
+            "cpu_percent": 46.6,
+            "gpu_percent": 66.6
+          },
+          {
+            "observed_at": "2026-06-14T08:30:00Z",
+            "cpu_percent": 48.0,
+            "gpu_percent": 72.0
+          }
+        ],
+        "processes": [
+          {
+            "name": "renderer",
+            "pid": 810,
+            "cpu_percent": 192,
+            "rss_bytes": 3221225472
+          },
+          {
+            "name": "renderer",
+            "pid": 811,
+            "cpu_percent": 189,
+            "rss_bytes": 3221225472
+          },
+          {
+            "name": "renderer",
+            "pid": 812,
+            "cpu_percent": 186,
+            "rss_bytes": 3221225472
+          }
+        ]
+      },
+      "running_jobs": 8
+    },
+    {
+      "id": "preview",
+      "title": "Preview",
+      "kind": "Host",
+      "connection": "local",
+      "route": "预览",
+      "telemetry": {
+        "cpu_model": "Preview worker",
+        "logical_cpus": 8,
+        "cpu_percent": 24,
+        "memory": {
+          "used_bytes": 6442450944,
+          "total_bytes": 17179869184
+        }
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "director",
+      "title": "场景统筹",
+      "role": "协调",
+      "status": "active",
+      "summary": "核对四组镜头的输出和候选机位。",
+      "task_ids": [
+        "render",
+        "layout"
+      ]
+    },
+    {
+      "id": "light",
+      "title": "灯光助理",
+      "role": "渲染",
+      "status": "active",
+      "summary": "逐组生成六个光位的帧序列。",
+      "parent_id": "director",
+      "task_ids": [
+        "render",
+        "materials"
+      ]
+    },
+    {
+      "id": "grade",
+      "title": "色彩复核",
+      "role": "检查",
+      "status": "waiting",
+      "summary": "等待镜头齐备后复核暗部层次。",
+      "parent_id": "director",
+      "task_ids": [
+        "colour"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "id": "review",
+      "title": "四组镜头的光照对照",
+      "summary": "从构图预演到逐帧复核",
+      "body": "## 观察目标\n比较同一机位在六种光照方向下的轮廓与层次。四组场景共享相同的镜头编号，每格包含十二帧。所有数字和观察记录均为合成示例。\n\n## 读图\n先打开「镜头渲染」，找到晨雾的 A01，再对照暮色的同一格。格内的绿色区域表示已完成帧数，蓝色区域表示正在生成的帧数。\n\n## 复核顺序\n优先检查高光处是否丢失纹理，然后比较阴影边缘的过渡。渲染任务完成只代表帧文件就绪，画面质量仍需单独审核。\n\n## 下一步\n在所有机位都有可读图像后，按光位汇总复核记录。缺失的帧保留为空，避免将它们统计为质量不合格。"
+    },
+    {
+      "id": "palette",
+      "title": "调色记录",
+      "summary": "亮部与暗部的复核清单",
+      "body": "## 高光\n比较光源方向对高光形状的影响。\n\n## 暗部\n保留阴影中的细节，逐帧核对闪烁。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "framing",
+      "title": "四组镜头是否使用相同的机位？",
+      "status": "done",
+      "answer": "预演清单已经统一机位编号。",
+      "report_id": "review"
+    },
+    {
+      "id": "light",
+      "title": "六个光位是否都已覆盖？",
+      "status": "partial",
+      "answer": "部分镜头仍在渲染。",
+      "report_id": "review",
+      "dependencies": [
+        "framing"
+      ]
+    },
+    {
+      "id": "shadows",
+      "title": "暗部层次是否保留？",
+      "status": "open",
+      "report_id": "palette",
+      "dependencies": [
+        "light"
+      ]
+    }
+  ],
+  "conversations": [
+    {
+      "id": "demo-scene",
+      "title": "晨雾与暮色的对照",
+      "agent_id": "light",
+      "goal": {
+        "text": "按同一机位和光位复核镜头",
+        "status": "active"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "request": "先从哪个镜头开始？",
+          "reply": "先看 **A01**。固定机位，再逐个改变光位。",
+          "at": "2026-06-14T08:12:00Z",
+          "status": "done"
+        },
+        {
+          "id": "t2",
+          "request": "哪些帧还需要复核？",
+          "reply": "在任务矩阵中查看蓝色区段。\n\n- 已完成的帧可以开始复核。\n- 排队中的帧继续等待。",
+          "at": "2026-06-14T08:27:00Z",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "demo-review",
+      "title": "暗部质量复核",
+      "agent_id": "grade",
+      "updated_at": "2026-06-14T08:08:00Z",
+      "turns": [
+        {
+          "id": "t1",
+          "request": "能确认所有暗部层次了吗？",
+          "reply": "还不能。需要等待其余机位的完整序列。",
+          "at": "2026-06-14T08:08:00Z",
+          "status": "waiting"
+        }
+      ]
+    }
+  ]
+}

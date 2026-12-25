@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "options": {
+    "accent": [
+      "主题色",
+      {
+        "jade": "松绿",
+        "blue": "湖蓝",
+        "plum": "鸢紫"
+      }
+    ],
+    "density": [
+      "界面密度",
+      {
+        "compact": "紧凑",
+        "standard": "宽松"
+      }
+    ],
+    "textScale": [
+      "界面字号",
+      {
+        "normal": "标准",
+        "large": "放大",
+        "larger": "更大"
+      }
+    ],
+    "corners": [
+      "面板边角",
+      {
+        "soft": "柔和",
+        "straight": "直角",
+        "round": "圆润"
+      }
+    ],
+    "motion": [
+      "过渡动画",
+      {
+        "system": "跟随系统",
+        "off": "关闭"
+      }
+    ],
+    "homeColumns": [
+      "看板排版",
+      {
+        "auto": "自适应",
+        "single": "单列"
+      }
+    ],
+    "readerSize": [
+      "正文字号",
+      {
+        "normal": "标准",
+        "small": "偏小",
+        "large": "放大"
+      }
+    ],
+    "readerWidth": [
+      "正文宽度",
+      {
+        "standard": "标准",
+        "narrow": "收窄",
+        "wide": "加宽"
+      }
+    ],
+    "outline": [
+      "章节目录",
+      {
+        "left": "左侧",
+        "right": "右侧",
+        "hidden": "收起"
+      }
+    ],
+    "questionSide": [
+      "问题详情",
+      {
+        "right": "右侧",
+        "left": "左侧"
+      }
+    ],
+    "researchOverview": [
+      "研究进展",
+      {
+        "collapsed": "收起",
+        "expanded": "展开"
+      }
+    ],
+    "focusMode": [
+      "专注阅读",
+      {
+        "immersive": "沉浸",
+        "topbar": "保留顶栏"
+      }
+    ],
+    "matrixLayout": [
+      "矩阵排版",
+      {
+        "pair": "双列",
+        "single": "单列",
+        "auto": "自适应"
+      }
+    ],
+    "matrixScale": [
+      "矩阵大小",
+      {
+        "compact": "小",
+        "normal": "中",
+        "large": "大"
+      }
+    ],
+    "rail": [
+      "设备栏",
+      {
+        "right": "右侧",
+        "left": "左侧",
+        "hidden": "收起"
+      }
+    ],
+    "deviceColumns": [
+      "主机排版",
+      {
+        "auto": "自适应",
+        "pair": "双列",
+        "single": "单列"
+      }
+    ],
+    "historyColumns": [
+      "任务记录",
+      {
+        "single": "单列",
+        "pair": "双列"
+      }
+    ],
+    "librarySide": [
+      "资料清单",
+      {
+        "left": "左侧",
+        "right": "右侧"
+      }
+    ],
+    "fignestList": [
+      "图匣列表",
+      {
+        "text": "文字",
+        "thumbs": "缩略图"
+      }
+    ],
+    "agentSide": [
+      "会话详情",
+      {
+        "right": "右侧",
+        "left": "左侧"
+      }
+    ],
+    "projectColumns": [
+      "项目矩阵",
+      {
+        "auto": "自适应",
+        "single": "单列"
+      }
+    ]
+  },
+  "groups": {
+    "nav": {
+      "title": "主导航",
+      "items": {
+        "projects": "项目",
+        "research": "研究与证据",
+        "library": "资料库",
+        "tasks": "任务总览",
+        "devices": "设备与连接",
+        "history": "历史任务",
+        "agents": "项目对话"
+      }
+    },
+    "home": {
+      "title": "项目看板",
+      "items": {
+        "projects": "项目覆盖",
+        "research": "研究与证据",
+        "tasks": "任务进度",
+        "devices": "设备与连接"
+      },
+      "resizable": true
+    },
+    "research": {
+      "title": "研究问题",
+      "items": {
+        "goals": "目标复核",
+        "progress": "研究进展",
+        "questions": "问题工作区"
+      },
+      "required": [
+        "questions"
+      ]
+    },
+    "tasks": {
+      "title": "任务摘要",
+      "items": {
+        "metrics": "任务进度",
+        "operations": "进度趋势"
+      }
+    },
+    "fleet": {
+      "title": "设备分组",
+      "items": {
+        "clusters": "调度集群",
+        "hosts": "主机资源"
+      }
+    },
+    "device": {
+      "title": "设备详情",
+      "items": {
+        "resources": "资源与调度",
+        "queue": "作业队列",
+        "receipts": "矩阵关联作业",
+        "process": "本账号进程"
+      },
+      "required": [
+        "resources"
+      ]
+    },
+    "history": {
+      "title": "历史任务",
+      "items": {
+        "filters": "筛选条件",
+        "count": "结果数量",
+        "list": "任务记录"
+      },
+      "required": [
+        "list"
+      ]
+    },
+    "project": {
+      "title": "项目内页",
+      "items": {
+        "shortcuts": "关联模块",
+        "counts": "数据覆盖"
+      }
+    },
+    "library": {
+      "title": "资料清单",
+      "items": {
+        "filters": "筛选",
+        "catalog": "资料列表"
+      },
+      "required": [
+        "catalog"
+      ]
+    }
+  }
+}
