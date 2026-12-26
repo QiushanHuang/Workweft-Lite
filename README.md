@@ -1,6 +1,6 @@
 # Workweft Lite · 织程
 
-**English** · [简体中文](README.zh-CN.md) · [Download for macOS](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.0/Workweft-Lite-1.5.0-macOS-universal.zip) · [What’s new in 1.5](docs/releases/v1.5.0.md)
+**English** · [简体中文](README.zh-CN.md) · [Download for macOS](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.1/Workweft-Lite-1.5.1-macOS-universal.zip) · [What’s new in 1.5.1](docs/releases/v1.5.1.md)
 
 Follow several projects on one local dashboard. Pick a task, trace a running job to its machine, and keep the report beside the numbers. Use the same project snapshots in a browser, the macOS app or a terminal.
 
@@ -13,7 +13,7 @@ The interface is in Simplified Chinese. The animation uses the bundled examples.
 
 ## Open the demo
 
-**Mac app** · Download the [universal ZIP](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.0/Workweft-Lite-1.5.0-macOS-universal.zip), extract it and open **Workweft 织程 Lite**. Requires macOS 14+ and Python 3.10+. The app is ad-hoc signed and has no Apple notarization. If macOS blocks it, [build from source](desktop/README.md) or use the browser. [Checksums](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.0/SHA256SUMS)
+**Mac app** · Download the [universal ZIP](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.1/Workweft-Lite-1.5.1-macOS-universal.zip), extract it and open **Workweft 织程 Lite**. Requires macOS 14+ and Python 3.10+. The app is ad-hoc signed and has no Apple notarization. If macOS blocks it, [build from source](desktop/README.md) or use the browser. [Checksums](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.1/SHA256SUMS)
 
 **Browser** · On macOS or Linux with Python 3.10+, run these commands. The server uses the standard library and prints a local address. Stop it with Ctrl+C.
 
@@ -23,7 +23,7 @@ cd Workweft-Lite
 ./task-monitor serve --open
 ```
 
-If you extracted the [source ZIP](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.0/Workweft-Lite-1.5.0-source.zip), run `python3 task_monitor.py serve --open` from the extracted directory.
+If you extracted the [source ZIP](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.1/Workweft-Lite-1.5.1-source.zip), run `python3 task_monitor.py serve --open` from the extracted directory.
 
 ## Try one workflow
 
@@ -38,6 +38,8 @@ If you extracted the [source ZIP](https://github.com/QiushanHuang/Workweft-Lite/
 **Projects** · Preview a board before choosing it. Reorder and resize its cards, or open the [four chart views](docs/screenshots/charts.png).
 
 ![Project selector with two projects above a board of tasks, sources and devices](docs/screenshots/board.png)
+
+**Short tasks** · A [four-item checklist](docs/screenshots/short-task.png) places the device cards below the task. Long boards can keep them on either side. Choose **布局 → 本页 → 设备栏 → 下方** to keep the panel below. With eight or more tasks, the switcher includes search.
 
 **Monitoring** · Follow a job from the [matrix](docs/screenshots/matrix.png) to its queue or inspect [storage and hardware](docs/screenshots/host.png). Drag the divider to give either pane more room.
 

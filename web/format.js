@@ -96,3 +96,43 @@ export function waitForView() {
     resume();
   });
 }
+
+// A short set stays one click away. Larger sets keep project boundaries
+// visible, with the current group first in a keyboard-accessible popover.
+export function taskMenu(items, current, labels = {}) {
+  if (!current || items.length < 2) return '';
+  const groups = new Map();
+  for (const t of [current, ...items]) {
+    const id=t.project_id || '';
+    if(!groups.has(id)) groups.set(id,[]);
+  }
+  for (const t of items) groups.get(t.project_id || '').push(t);
+  const related=groups.get(current.project_id || '');
+  const name=t=>t.nav_title || t.title || t.id;
+  const category=(t,id)=>{
+    const normalized=s=>String(s||'').toLowerCase().replace(/[\s\-–—_]+/g,'');
+    const label=normalized(t.category);
+    return label && label!==normalized(id) && label!==normalized(labels[id]) && label!==normalized(name(t))
+      ? '<small>'+safe(t.category)+'</small>' : '';
+  };
+  const tab=t=>`<a href="${href(t.id)}"${t.id===current.id?' aria-current="page"':''}>${safe(name(t))}</a>`;
+  if (groups.size===1 && items.length<=4 && items.every(t=>name(t).length<=22))
+    return '<nav class="tasknav lite-links task-switch" aria-label="切换任务">'+items.map(tab).join('')+'</nav>';
+  const pages=[...groups].map(([id,tasks])=>`<section>
+    <h3>${safe(labels[id]||id||(groups.size>1?'未分组':'本项目任务'))} <span>${tasks.length}</span></h3>
+    ${tasks.map(t=>`<a href="${href(t.id)}" ${t.id===current.id?'aria-current="page"':''}>
+      <span>${safe(name(t))}${category(t,id)}</span>
+      ${t.id===current.id?'<span aria-hidden="true">✓</span>':''}</a>`).join('')}
+  </section>`).join('');
+  const peers=related.filter(t=>t.id!==current.id);
+  return `<nav class="task-strip" aria-label="任务导航">
+    <button type="button" data-task-picker aria-controls="ww-task-menu" aria-expanded="false" aria-label="切换任务，共 ${items.length} 项">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+        <path d="M7 5h10M7 10h10M7 15h10M3 5h.2M3 10h.2M3 15h.2"/></svg>
+      切换任务<span>${items.length}</span><i aria-hidden="true"></i>
+    </button>
+    ${groups.size>1 && current.project_id?`<a class="task-owner" title="${safe(labels[current.project_id]||current.project_id)}" href="#projects?project=${encodeURIComponent(current.project_id)}&amp;view=tasks">本项目任务<small>${related.length} 项</small></a>`:''}
+    ${peers.length&&peers.length<=3?' <div class="task-peers">'+peers.map(tab).join('')+'</div>':''}
+    <template data-task-options>${pages}</template>
+  </nav>`;
+}

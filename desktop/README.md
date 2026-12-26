@@ -1,4 +1,4 @@
-# Workweft 织程 Lite 1.5.0 · macOS
+# Workweft 织程 Lite 1.5.1 · macOS
 
 桌面端使用 AppKit 和系统 WebKit，支持 macOS 14 及以上版本。默认构建同时包含 Apple Silicon 和 Intel 版本。
 
@@ -23,6 +23,10 @@ open -n "/Applications/Workweft 织程 Lite.app" --args --port 48765
 ```sh
 ./task-monitor serve --input examples/minimal.json --input examples/development.json --port 48765 --open
 ```
+
+## 任务与设备布局
+
+窗口或分屏不足以容纳侧栏时，设备卡移到任务下方。也可在「布局 → 本页 → 设备栏」手动选「下方」或「收起」。在任务菜单中用方向键选择、Enter 打开、Esc 返回。8 项及以上可输入关键字过滤。
 
 ## 窗口、标签页与分屏
 

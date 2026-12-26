@@ -17,9 +17,12 @@ To exercise the browser flows with an existing Chrome installation, install Play
 npm install --no-save --package-lock=false playwright
 CHROME_CHANNEL=chrome node tests/browser.cjs
 CHROME_CHANNEL=chrome node tests/projects-browser.cjs
+CHROME_CHANNEL=chrome node tests/responsive-browser.cjs
 ```
 
 The browser test starts a fresh service and uses only a temporary copy of the demo. It checks board editing and switching, keyboard navigation, job links, refresh recovery, report selection, cross-window notes, search, split views and 24 viewport/route combinations. It flags unexpected network requests. The project suite checks two inputs with overlapping report IDs, a local plan and a restart, scope conflicts, manual progress, project-aware handoff text, separate split panes and fixed-volume sync.
+
+The responsive suite checks inside the device panel as well as the viewport. It measures a four-item task beside six devices, scaled type, long boards, fixed placement, host reordering, task search, keyboard focus and a dragged divider.
 
 On macOS with Swift 6 and the macOS SDK, run `bash desktop/test.sh --ui`. This starts test windows on isolated ports. See the [macOS guide](../desktop/README.md) for packaging and shortcuts.
 

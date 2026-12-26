@@ -178,6 +178,31 @@ function updateReadings(now,next) {
   for(let i=0;i<incoming.length;i++)updateReadings(now.childNodes[i],incoming[i]);
 }
 
+// Update existing device targets in place. A change in identity or order
+// must not silently transfer keyboard focus from one host to another.
+export function updateFleet(root,markup) {
+  if(!root.firstElementChild || !markup){root.innerHTML=markup;return;}
+  const template=document.createElement('template');
+  template.innerHTML=markup;
+  const next=template.content;
+  const oldLinks=[...root.querySelectorAll('a[href]')];
+  const newLinks=[...next.querySelectorAll('a[href]')];
+  const key=document.activeElement?.closest('a[href]');
+  const focused=key&&root.contains(key)?key.getAttribute('href'):null;
+  const match=(a,b)=>a?.getAttribute('href')===b?.getAttribute('href');
+  if(root.childNodes.length===next.childNodes.length && oldLinks.length===newLinks.length &&
+     oldLinks.every((a,i)=>match(a,newLinks[i]) && a.className===newLinks[i].className)){
+    for(const [i,child] of [...next.childNodes].entries())updateReadings(root.childNodes[i],child);
+    return;
+  }
+  root.replaceChildren(...next.childNodes);
+  if(focused){
+    const target=[...root.querySelectorAll('a[href]')].find(a=>a.getAttribute('href')===focused && a.getClientRects().length)
+       ||root.querySelector('.fleet-head a');
+    target?.focus({preventScroll:true});
+  }
+}
+
 export function patchDevicePage(root,html,overview) {
   const panel=overview?'.fleet.expanded':'.workspace-board';
   const board=root.querySelector(panel);
@@ -219,7 +244,7 @@ function deviceCard(device, selected, expanded) {
   if (cluster) {
     metrics = `<span class="queue-counts"><span><b>${fmt(device.running_jobs)}</b>运行</span>
       <span><b>${fmt(device.queued)}</b>排队</span></span>`;
-    note = state === 'error' ? '上次队列 · ' + shortDate(device.observation?.observed_at) : device.alias;
+    note = state === 'error' ? '上次队列 · ' + shortDate(device.observation?.observed_at) : (device.alias||'查看队列');
   } else {
     const gpuLabel = tele.gpus?.length > 1 ? 'GPU 最高' : 'GPU';
     metrics = gauge('CPU', measured ? tele.cpu_percent : null, 'cpu')
@@ -256,11 +281,11 @@ export function fleetPanel(devices, selected = null, expanded = false) {
   const groups = [['调度集群', devices.filter(isCluster)], ['主机资源', hosts]];
   const sections = `${expanded ? '' :
     `<div class="fleet-head"><h2>设备与连接</h2><a class="action-link" href="#devices" aria-label="查看全部设备">全部</a></div>`}
-    ${groups.filter(([, items]) => items.length).map(([name, items]) => `<section class="fleet-section" data-ww-item="${isCluster(items[0]) ? 'clusters' : 'hosts'}">
+    ${groups.filter(([, items]) => items.length).map(([name, items]) => `<section class="fleet-section" style="--fleet-count:${Math.min(4,items.length)}" data-ww-item="${isCluster(items[0]) ? 'clusters' : 'hosts'}">
       <h3>${name}</h3><div class="device-grid">${items.map(d => deviceCard(d, selected, expanded)).join('')}</div>
     </section>`).join('')}`;
   const cards = expanded ? '<div class="fleet expanded">' + sections + '</div>'
-    : '<div class="fleet"><div class="fleet-deck scroll-region"' + scrollRegion('设备与连接速览', 'fleet-deck') + '>' + sections + '</div></div>';
+    : '<div class="fleet"><div class="fleet-deck" role="region" aria-label="设备与连接速览" data-scroll-key="fleet-deck">' + sections + '</div></div>';
   if (expanded) return cards;
   const dock = groups.flatMap(([,items]) => items).map(device => {
     const [state,label] = linkStatus(device);

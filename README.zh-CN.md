@@ -1,6 +1,6 @@
 # Workweft 织程 Lite
 
-[English](README.md) · **简体中文** · [下载 macOS 版](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.0/Workweft-Lite-1.5.0-macOS-universal.zip) · [1.5 更新说明](docs/releases/v1.5.0.md)
+[English](README.md) · **简体中文** · [下载 macOS 版](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.1/Workweft-Lite-1.5.1-macOS-universal.zip) · [1.5.1 更新说明](docs/releases/v1.5.1.md)
 
 在本机看清几个项目各自进行到了哪一步。点击任务格子，找到正在运行的作业和设备，再把报告放到旁边对照。网页、macOS 客户端和终端都能读取同一组项目数据。
 
@@ -13,7 +13,7 @@
 
 ## 先打开示例
 
-**Mac 用户**可以下载 [Apple Silicon 与 Intel 通用包](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.0/Workweft-Lite-1.5.0-macOS-universal.zip)，解压后打开「Workweft 织程 Lite」。需要 macOS 14 或更高版本和 Python 3.10+。应用使用本地临时签名，未经 Apple 公证。若系统拦截，可[从源码构建](desktop/README.md)或打开网页版。[下载校验文件](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.0/SHA256SUMS)
+**Mac 用户**可以下载 [Apple Silicon 与 Intel 通用包](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.1/Workweft-Lite-1.5.1-macOS-universal.zip)，解压后打开「Workweft 织程 Lite」。需要 macOS 14 或更高版本和 Python 3.10+。应用使用本地临时签名，未经 Apple 公证。若系统拦截，可[从源码构建](desktop/README.md)或打开网页版。[下载校验文件](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.1/SHA256SUMS)
 
 **网页版**在装有 Python 3.10+ 的 macOS 或 Linux 上即可使用。运行以下命令会打开浏览器，并在终端打印本机地址。按 Ctrl+C 停止服务。
 
@@ -23,7 +23,7 @@ cd Workweft-Lite
 ./task-monitor serve --open
 ```
 
-也可以直接解压[源码包](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.0/Workweft-Lite-1.5.0-source.zip)，进入解压目录运行 `python3 task_monitor.py serve --open`。看板只依赖 Python 标准库。
+也可以直接解压[源码包](https://github.com/QiushanHuang/Workweft-Lite/releases/download/v1.5.1/Workweft-Lite-1.5.1-source.zip)，进入解压目录运行 `python3 task_monitor.py serve --open`。看板只依赖 Python 标准库。
 
 ## 用一个镜头熟悉看板
 
@@ -38,6 +38,8 @@ cd Workweft-Lite
 **项目看板**可以先预览模板，再选择卡片、调整顺序和宽度。也可以直接打开[图表总览](docs/screenshots/charts.png)。
 
 ![项目下拉框、项目总数、监控任务和报告入口](docs/screenshots/board.png)
+
+**短任务**会把设备卡放在任务下方，长矩阵仍可使用左右栏。[查看四项清单示例](docs/screenshots/short-task.png)。如需固定在下方，打开「布局 → 本页 → 设备栏 → 下方」。任务达到 8 项时，切换菜单内可以搜索。
 
 **任务与设备**可以并排查看，拖动分隔线调整宽度。点击放大[任务矩阵](docs/screenshots/matrix.png)或[设备与存储](docs/screenshots/host.png)。
 

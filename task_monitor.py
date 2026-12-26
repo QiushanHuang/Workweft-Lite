@@ -23,7 +23,7 @@ from projects import ProjectCatalog, sources
 from snapshots import identifier, unique
 from workspace_prefs import WorkspacePreferences, canonical_json
 
-VERSION = "1.5.0"
+VERSION = "1.5.1"
 HTTP_TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
               ".js": "text/javascript; charset=utf-8", ".png": "image/png",
               ".json": "application/json; charset=utf-8"}

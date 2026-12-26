@@ -3,8 +3,8 @@ import {initProjects, checkProjectRoute} from './projects.js';
 import {safe, href, deviceHref, hierarchyTiles, viewPaused, onViewActivity, shortDate} from './format.js';
 import {initUiPrefs, watchToolbar, wireWorkspaceNav, matrixNavigation, rememberReadingState, optionsMenu,
         wireDialogDismiss, readingPosition, restorePosition} from './navigation.js';
-import {layoutWorkspace} from './layout.js';
-import {deviceOverview, deviceDetail, drawCharts, fleetPanel, patchDevicePage, devicePauseControl} from './devices.js';
+import {installTaskMenu, layoutWorkspace} from './layout.js';
+import {deviceOverview, deviceDetail, drawCharts, fleetPanel, updateFleet, patchDevicePage, devicePauseControl} from './devices.js';
 import {boardShell, fillBoard, initWorkspace, refreshBoard} from './workspace.js';
 import {mountBoards} from './boards.js';
 import {bindCharts} from './board-charts.js';
@@ -21,6 +21,7 @@ const storageKey=scopedKey('workweft.public.refresh');
 let data, previousRoute, dispose, etag, busy=false, timer, retry=false, held=false, seconds=20;
 let devicePage=0, queue='all', activeDevice, resizing, toastTimer;
 const positions = new Map();
+installTaskMenu(main);
 const projects=initProjects(main,notice,()=>refresh(true),()=>data);
 select('#markdown').href='/snapshot.md?project='+encodeURIComponent(projectId);
 const restoreGrid=matrixNavigation(main);
@@ -160,7 +161,7 @@ function paint(changed=true) {
   const side=addRail?fleetPanel(data.devices,activeDevice?.id):'';
   if(fleet.innerHTML!==side){
     const keep=first?null:rememberReadingState(fleet);
-    fleet.innerHTML=side;
+    updateFleet(fleet,side);
     keep?.();
   }
   if(currentFilter) {
@@ -299,7 +300,7 @@ window.addEventListener('ww-storage-change',()=>{
   if(isDevice())paint(false);
   else if(fleet.childElementCount){
     const restore=rememberReadingState(fleet);
-    fleet.innerHTML=fleetPanel(data.devices);
+    updateFleet(fleet,fleetPanel(data.devices));
     restore();
   }
 });

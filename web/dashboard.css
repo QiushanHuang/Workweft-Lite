@@ -484,3 +484,82 @@ body .monitor-breadcrumb .hierarchy-tiles li>a:hover {color:var(--green-hover);b
   #main .ww-home .wb:not([data-editing]) .wb-toolbar:has(>.wb-links:nth-child(5)) {grid-template-columns:repeat(2,minmax(0,1fr))}
   #main .ww-home .wb:not([data-editing]) .wb-toolbar:has(>.wb-links:nth-child(5))>button {font-size:.73rem;padding-inline:2px}
 }
+
+/* The navigation row and actions share one type and focus treatment. */
+#main .task-strip, #main .task-peers, #main .task-strip :is(button,a) {
+  display:flex; align-items:center; min-width:0; gap:8px; flex-wrap:wrap;
+}
+#main .task-strip {margin-block:0 14px;row-gap:6px}
+#main .task-strip :is(button,a),#main :is(.hero-actions,.lite-head)>button,
+#main .lite-head>div>button,#main .hero-actions .action-link {
+  font-family:inherit; font-size:.86rem; font-weight:570; line-height:1.35;
+  letter-spacing:normal; min-height:35px; padding:7px 12px; color:var(--ink);
+  border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface);
+  cursor:pointer; text-decoration:none; max-width:100%; overflow-wrap:anywhere;
+}
+#main .task-strip button[data-task-picker]{font-weight:620;white-space:nowrap;flex-wrap:nowrap;color:var(--green);min-width:max-content}
+#main .task-strip [data-task-picker] span {
+  min-width:1.4rem;padding:2px 5px; border-radius:5px; background:var(--green-soft);
+  color:var(--green-hover); font-variant-numeric:tabular-nums; font-weight:650; font-size:.79rem;
+}
+#main .task-strip [data-task-picker] i{
+  border:solid currentColor; border-width:0 1.6px 1.6px 0; margin:-3px 2px 0 3px;
+  transform:rotate(45deg); width:7px; height:7px;
+}
+#main .task-strip [data-task-picker][aria-expanded=true] i {transform:rotate(225deg); margin-top:3px}
+#main .task-strip a.task-owner {border-color:transparent;background:none;padding-inline:7px;color:var(--muted)}
+#main .task-strip a.task-owner small {font-size:.8rem;font-weight:450;font-variant-numeric:tabular-nums}
+#main .task-peers {margin-inline-start:auto;gap:6px}
+#main .task-strip .task-peers a {padding-block:6px;white-space:normal;font-size:.81rem}
+#main .task-strip :is(button[aria-expanded=true],button:hover,a:hover),
+#main :is(.hero-actions,.lite-head>div)>:is(button,a.action-link):hover {
+  border-color:var(--green-border); color:var(--green-hover); background:var(--green-soft);
+}
+#main :is(.hero-actions,.lite-head>div)>button:disabled {opacity:.52;cursor:default}
+#main .hero-actions .action-link.primary-action {background:var(--green); color:white;border-color:var(--green)}
+#main :is(.task-strip,.hero-actions,.lite-head) :is(button,a):focus-visible,
+.ww-task-menu :is(input,a):focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+.ww-task-menu{
+  position:fixed;inset:auto;margin:0;padding:6px;box-sizing:border-box;
+  width:min(25rem,calc(100vw - 24px));max-width:none;max-height:min(66dvh,35rem);
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  border:1px solid var(--border); border-radius:var(--radius);
+  background:var(--surface); color:var(--ink); font-family:inherit;font-size:.91rem;
+  box-shadow:0 14px 40px rgb(25 47 48 / .12),0 2px 8px rgb(25 47 48 / .06);
+}
+.ww-task-menu section + section {border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+.ww-task-menu h3,.ww-task-menu [role=status]{font-size:.78rem;font-weight:570;color:var(--muted);margin:6px 9px;overflow-wrap:anywhere}
+.ww-task-menu h3 span{margin-left:5px;font-variant-numeric:tabular-nums}
+.ww-task-menu a{
+  display:flex; align-items:center; justify-content:space-between;gap:12px;
+  min-height:38px; padding:9px 10px; font-size:.9rem; font-weight:510;
+  line-height:1.45; color:var(--ink); border-radius:var(--radius-sm); text-decoration:none;overflow-wrap:anywhere;
+}
+.ww-task-menu label{display:block;padding:5px;position:sticky;top:-6px;background:var(--surface)}
+.ww-task-menu input{width:100%;min-width:0;background:var(--tint);font:inherit;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px}
+.ww-task-menu a small{display:block;color:var(--muted);font-size:.78rem;font-weight:430}
+.ww-task-menu a:hover {background:var(--tint)}
+.ww-task-menu a[aria-current] {color:var(--green-hover);background:var(--green-soft);font-weight:630}
+.ww-task-menu [hidden]{display:none!important}
+@container workspace (width < 44rem) {
+  #main .task-strip{gap:6px;margin-block-end:10px}
+  #main .task-strip a.task-owner {flex:1 1 8rem;padding-inline:4px}
+  #main .task-peers {display:none}
+  #main :is(.task-strip,.hero-actions,.lite-head>div) :is(button,a){min-height:38px}
+}
+@media (max-width:700px) {
+  #main .task-strip a.task-owner {flex:1 1 8rem;padding-inline:4px}
+  #main .task-peers {display:none}
+  .ww-task-menu a{min-height:43px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) .ww-task-menu:popover-open {animation:ww-task-in 125ms var(--ease) both}
+  @keyframes ww-task-in {from{opacity:.45;translate:0 -3px}to{opacity:1;translate:0 0}}
+}
+
+#main .task-strip a.task-owner{padding-inline:10px;gap:6px}
+#main .task-strip a.task-owner small{font-weight:560}
+#main .task-strip a.task-owner::after{content:'›';font-size:1.03rem;line-height:1;color:var(--green)}
+#main .tasknav a{overflow-wrap:anywhere;min-width:0}
+#main .task-strip :is(a,button),.ww-task-menu :is(a,h3,input){font-family:inherit}
+:root[data-text-scale=larger] #main .task-strip :is(button,a){min-height:39px}

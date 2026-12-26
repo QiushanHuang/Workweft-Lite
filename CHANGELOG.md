@@ -1,5 +1,14 @@
 # Changelog · 更新记录
 
+## [1.5.1](https://github.com/QiushanHuang/Workweft-Lite/releases/tag/v1.5.1) · 2026-12-26
+
+[Release notes · 更新说明](docs/releases/v1.5.1.md)
+
+- Short tasks put devices below the board. The panel sizes to its contents, including in narrow panes and with larger type. A user can prefer either side, keep the panel below or hide it.
+- A single task menu replaces crowded controls. It indicates the current task, supports keyboard navigation and adds search for eight or more tasks.
+- Host updates retain keyboard focus across refresh and reordering. New browser checks measure card clipping inside the panel, including after resizing a split.
+- 短任务不再挤压设备卡，长矩阵仍可使用侧栏。统一任务切换的字体、间距与交互，刷新和设备排序变化后保留键盘焦点。无需迁移 1.5.0 快照。
+
 ## [1.5.0](https://github.com/QiushanHuang/Workweft-Lite/releases/tag/v1.5.0) · 2026-12-26
 
 [Release notes and downloads · 更新说明与下载](docs/releases/v1.5.0.md)

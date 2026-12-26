@@ -1,4 +1,4 @@
-import {safe, fmt, shortDate, href, deviceHref, pct, percent, matrixLegendRow, progressFillAttributes, signalBadge} from './format.js';
+import {taskMenu, safe, fmt, shortDate, href, deviceHref, pct, percent, matrixLegendRow, progressFillAttributes, signalBadge} from './format.js';
 import {scrollRegion} from './navigation.js';
 import {renderChart} from './board-charts.js';
 
@@ -98,14 +98,13 @@ export function taskPage(data,task,id) {
   if(!task)return title('任务总览',action('#history','历史任务')+'<button type="button" data-plan="add_task">添加任务</button>')+empty('暂无当前任务');
   if(id)return detail(data,task,id);
   const tasks=data.tasks.filter(t=>!t.archived);
-  const tabs=task.archived?action('#history','历史任务'):tasks.length>1?tasks.map(t=>
-    `<a class="action-link" href="${href(t.id)}"${t.id===task.id?' aria-current="page"':''}>${safe(t.title)}</a>`).join(''):'';
+  const tabs=task.archived?action('#history','历史任务'):taskMenu(tasks,task,{'':data.project.title});
   const value=percent(task.done,task.target);
   const detailTitle = (task.archived ? '已归档 · ' : task.local_plan ? '本地规划 · ' : '') + task.title;
   const progress=task.history?.length?`<details class="task-operations" data-persist="history">
       <summary>进度曲线 · ${task.history.length} 条历史采样</summary>
       ${renderChart({kind:'trend',source:task.id},{tasks:[task]})}</details>`:'';
-  return `<nav class="lite-links task-switch" aria-label="切换任务">${tabs}</nav>
+  return `${tabs}
     <header class="hero lite-head" data-note-task="${task.id}"><h1>${safe(detailTitle)}</h1>
       <div><time>${shortDate(task.observed_at)}</time>
       ${task.local_plan?`<button type="button" data-plan="set_progress" data-item="${task.id}">更新进度</button>`:'<button type="button" data-plan="add_task">添加任务</button>'}
