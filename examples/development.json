@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-06-14T08:00:00Z",
+  "project": {
+    "id": "workweft-lite",
+    "title": "Workweft Lite 开发",
+    "category": "产品设计 · 合成示例",
+    "description": "用虚构的界面改进与功能迁移清单演示跨项目查看。这里的数字不代表产品发布进度。"
+  },
+  "tasks": [
+    {
+      "id": "ui",
+      "title": "UI 优化",
+      "archived": false,
+      "unit_label": "项",
+      "groups": [
+        {
+          "id": "checks",
+          "title": "验收清单",
+          "items": [
+            {
+              "id": "check-0",
+              "title": "窄屏导航",
+              "done": 4,
+              "target": 4
+            },
+            {
+              "id": "check-1",
+              "title": "键盘焦点",
+              "done": 3,
+              "target": 5
+            },
+            {
+              "id": "check-2",
+              "title": "长标题换行",
+              "done": 2,
+              "target": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "migration",
+      "title": "功能迁移",
+      "archived": false,
+      "unit_label": "项",
+      "groups": [
+        {
+          "id": "checks",
+          "title": "验收清单",
+          "items": [
+            {
+              "id": "check-0",
+              "title": "旧快照导入",
+              "done": 3,
+              "target": 3
+            },
+            {
+              "id": "check-1",
+              "title": "分屏布局恢复",
+              "done": 1,
+              "target": 4
+            },
+            {
+              "id": "check-2",
+              "title": "历史记录",
+              "done": 0,
+              "target": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sketch",
+      "title": "交互草图",
+      "archived": true,
+      "unit_label": "项",
+      "groups": [
+        {
+          "id": "checks",
+          "title": "验收清单",
+          "items": [
+            {
+              "id": "check-0",
+              "title": "初版审阅",
+              "done": 2,
+              "target": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "id": "review",
+      "title": "界面与迁移验收清单",
+      "summary": "合成的设计评审记录",
+      "body": "## 界面复核\n在窄屏查看长标题和任务切换，再检查键盘焦点能否回到原位置。\n## 迁移复核\n使用两份样例快照，逐一对照历史任务、分屏和阅读视图。以上为合成示例。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "focus",
+      "title": "键盘切换后焦点是否可见？",
+      "status": "partial",
+      "answer": "示例清单仍有两项待复核。",
+      "report_id": "review"
+    }
+  ],
+  "agents": [
+    {
+      "id": "designer",
+      "title": "界面设计",
+      "status": "active",
+      "task_ids": [
+        "ui"
+      ]
+    }
+  ],
+  "conversations": [
+    {
+      "id": "demo-interface",
+      "title": "窄屏任务导航",
+      "agent_id": "designer",
+      "turns": [
+        {
+          "id": "t1",
+          "request": "怎样核对长标题？",
+          "at": "2026-06-14T07:55:00Z",
+          "status": "done",
+          "reply": "先用窄屏打开任务，再用键盘切换到下一项。"
+        }
+      ]
+    }
+  ]
+}

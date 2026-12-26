@@ -174,7 +174,7 @@ def normalize_device(device, captured_at):
     if "telemetry" not in device:
         return
     t = record(device["telemetry"], "cpu_model logical_cpus cpu_percent per_cpu_percent load_avg gpus "
-               "memory disk network_io history processes observed_at quality")
+               "memory disk storage_volumes network_io history processes observed_at quality")
     observation(t, device["observed_at"])
     if "quality" not in t:
         t["observation"]["quality"] = device["observation"]["quality"]
@@ -198,6 +198,15 @@ def normalize_device(device, captured_at):
         if k in t:
             stat = record(t[k], "used_bytes total_bytes")
             number(stat.get("used_bytes"), k, number(stat.get("total_bytes"), k))
+    for volume in rows(t.get("storage_volumes", []),
+                       "id title path kind total_bytes used_bytes free_bytes", 128):
+        text(volume.get("path"), "volume path", 1024)
+        require(volume.get("kind") in ("system", "internal", "external", "local"), "Unknown storage kind")
+        size = number(volume.get("total_bytes"), "volume total")
+        require(size > 0, "Volume capacity must be positive")
+        used = number(volume.get("used_bytes"), "volume usage", size)
+        if "free_bytes" in volume:
+            number(volume["free_bytes"], "free space", size - used)
     if "network_io" in t:
         io = record(t["network_io"], "interface rx_bytes_s tx_bytes_s")
         optional_text(io, "interface")
@@ -316,7 +325,7 @@ class SnapshotSource:
     """Cache by file identity. Never reinterpret a read failure as zero work."""
     def __init__(self, path=None):
         self.path = Path(path) if path else DEMO
-        self.demo = not path or self.path.resolve() == DEMO
+        self.demo = not path or self.path.resolve() in (DEMO, DEMO.with_name("development.json"))
         self.lock = threading.Lock()
         self.stamp = self.current = self.error = None
         self.project_id = self.read()["project"]["id"]

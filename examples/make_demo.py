@@ -33,6 +33,12 @@ def host(key, name, cpu, gpu, phase):
 def demo():
     pool = dict(id="pool", title="Queue · A", kind="Slurm", connection="reported", route="渲染队列")
     east = host("east", "Studio · East", 66, 89, 1)
+    east["telemetry"]["storage_volumes"] = [
+        dict(id="system", title="系统盘", path="/", kind="system", total_bytes=1024*2**30,
+             used_bytes=440*2**30, free_bytes=584*2**30),
+        dict(id="archive", title="影像资料盘", path="/media/aurora", kind="external",
+             total_bytes=4096*2**30, used_bytes=3072*2**30, free_bytes=1024*2**30),
+    ]
     west = host("west", "Studio · West", 48, 72, 3)
     local = dict(id="preview", title="Preview", kind="Host", connection="local", route="预览",
                  telemetry=dict(cpu_model="Preview worker", logical_cpus=8, cpu_percent=24,
@@ -115,6 +121,30 @@ def demo():
                                      at=when(22), status="waiting")])])
 
 
+def development():
+    """A fictional product team's design and migration checklist."""
+    def task(key, title, items, archived=False):
+        return dict(id=key, title=title, archived=archived, unit_label="项",
+                    groups=[dict(id="checks", title="验收清单", items=[
+                        dict(id=f"check-{i}", title=name, done=done, target=total)
+                        for i, (name, done, total) in enumerate(items)])])
+    return dict(schema_version=1, captured_at=when(30),
+                project=dict(id="workweft-lite", title="Workweft Lite 开发", category="产品设计 · 合成示例",
+                             description="用虚构的界面改进与功能迁移清单演示跨项目查看。这里的数字不代表产品发布进度。"),
+                tasks=[task("ui", "UI 优化", [("窄屏导航", 4, 4), ("键盘焦点", 3, 5), ("长标题换行", 2, 3)]),
+                       task("migration", "功能迁移", [("旧快照导入", 3, 3), ("分屏布局恢复", 1, 4), ("历史记录", 0, 3)]),
+                       task("sketch", "交互草图", [("初版审阅", 2, 2)], True)],
+                reports=[dict(id="review", title="界面与迁移验收清单", summary="合成的设计评审记录",
+                              body="## 界面复核\n在窄屏查看长标题和任务切换，再检查键盘焦点能否回到原位置。"
+                                   "\n## 迁移复核\n使用两份样例快照，逐一对照历史任务、分屏和阅读视图。以上为合成示例。")],
+                questions=[dict(id="focus", title="键盘切换后焦点是否可见？", status="partial",
+                                answer="示例清单仍有两项待复核。", report_id="review")],
+                agents=[dict(id="designer", title="界面设计", status="active", task_ids=["ui"])],
+                conversations=[dict(id="demo-interface", title="窄屏任务导航", agent_id="designer",
+                                    turns=[dict(id="t1", request="怎样核对长标题？", at=when(35), status="done",
+                                                reply="先用窄屏打开任务，再用键盘切换到下一项。")])])
+
+
 if __name__ == "__main__":
-    json.dump(demo(), sys.stdout, ensure_ascii=False, indent=2)
+    json.dump(development() if sys.argv[1:] == ["--development"] else demo(), sys.stdout, ensure_ascii=False, indent=2)
     print()

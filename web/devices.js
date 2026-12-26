@@ -17,6 +17,74 @@ function highestGpu(telemetry) {
   return readings.length ? Math.max(...readings) : null;
 }
 
+function capacityPercent(sample) {
+  const used = sample?.used_bytes, total = sample?.total_bytes;
+  return finite(used) && finite(total) && used >= 0 && total > 0 && used <= total ? 100 * used / total : null;
+}
+
+const storageKind = volume => ({system:'系统盘', internal:'内置盘', external:'外置盘', local:'本地盘'})[volume?.kind] || '存储盘';
+const storageLabel = volume => [...new Set([storageKind(volume), volume.title].filter(Boolean))].join(' · ');
+
+function storageReading(device) {
+  const tele = device.telemetry || {};
+  const volumes = Array.isArray(tele.storage_volumes)
+    ? tele.storage_volumes.filter(v => typeof v?.id === 'string' && v.id) : [];
+  const selected = globalThis.workweftStorage?.get(device.id) || '';
+  // Never replace an absent pin with a different disk, even in an older snapshot.
+  const legacy = tele.disk && {...tele.disk, kind:tele.disk.path === '/' ? 'system' : 'local'};
+  const auto = volumes.find(v => v.kind === 'system') || volumes.find(v => v.kind === 'internal') || legacy;
+  const volume = selected ? volumes.find(v => v.id === selected) : auto;
+  const last = quality(tele.observation) !== 'fresh' || Boolean(tele.error) || linkStatus(device)[0] === 'error';
+  const amount = capacityPercent(volume);
+  const label = selected && !volume ? '固定盘暂不可用' : amount == null ? '暂无存储读数' : storageLabel(volume);
+  const free = finite(volume?.free_bytes) && volume.free_bytes >= 0 && volume.free_bytes <= volume.total_bytes
+    ? '可用 ' + bytes(volume.free_bytes) : '';
+  const summary = [last && amount != null && '上次采样', label, free].filter(Boolean).join(' · ');
+  return {volumes, selected, auto, volume, last, amount, label, free, summary};
+}
+
+function storagePanel(device) {
+  const {volumes, selected, auto, volume, last, amount, label, free} = storageReading(device);
+  const option = (id, name, missing=false) => `<option value="${safe(id)}"${id === selected ? ' selected' : ''}${missing ? ' disabled' : ''}>${safe(name)}</option>`;
+  const labels = volumes.map(storageLabel);
+  const options = option('', auto ? '自动 · ' + storageKind(auto) : '自动 · 系统盘优先')
+    + (selected && !volume ? option(selected, '已保留原选择', true) : '')
+    + volumes.map((v,i) => {
+      const name = labels[i];
+      const duplicate = labels.indexOf(name) !== labels.lastIndexOf(name);
+      const suffix = duplicate ? ' (' + (v.path || v.id) + ')' : '';
+      return option(v.id, '固定 · ' + name + suffix);
+    }).join('');
+  const name = amount == null ? label : selected ? '' : volume.title;
+  const source = [last && amount != null && '上次采样', name, volume?.path].filter(Boolean).join(' · ');
+  return `<section class="instrument-card compact storage-panel">
+    <div class="storage-head"><h3>存储</h3><b>${pct(amount)}</b></div>
+    <div class="measure"><span class="visually-hidden">已用 </span>${bytes(volume?.used_bytes)}<small> / <span class="visually-hidden">总容量 </span>${bytes(volume?.total_bytes)}</small></div>
+    <i class="gauge-track capacity-bar"><b style="width:${bounded(amount)}%"></b></i>
+    <div class="storage-info"><span>${safe(source)}</span><span>${safe(free)}</span></div>
+    <select data-storage-device="${safe(device.id)}" data-ui-focus="storage" aria-label="${safe(device.title)}的存储盘"
+      ${(!selected && !volumes.length) || !globalThis.workweftStorage?.set ? 'disabled' : ''}>${options}</select>
+    <small class="storage-feedback" role="status"></small>
+  </section>`;
+}
+
+// One delegated listener for all renders. Posting only the stable ID also
+// lets a different pane update this select through the workspace event.
+globalThis.document?.addEventListener('change', async event => {
+  const pick = event.target.closest?.('select[data-storage-device]');
+  if (!pick || pick.disabled || !globalThis.workweftStorage?.set) return;
+  const device = pick.dataset.storageDevice;
+  const feedback = pick.nextElementSibling;
+  feedback.textContent = '';
+  try {
+    const result = await globalThis.workweftStorage.set(device, pick.value);
+    if (result === false) throw new Error('save failed');
+  } catch {
+    pick.value = globalThis.workweftStorage.get(device) || '';
+    feedback.textContent = '未保存，请重新选择存储盘';
+  }
+});
+
 function gauge(label, value, tone) {
   return `<span class="mini-gauge ${tone}"><span>${safe(label)}</span>
     <i class="gauge-track"><b style="transform:scaleX(${bounded(value)/100})"></b></i><strong>${pct(value)}</strong></span>`;
@@ -88,6 +156,15 @@ function updateReadings(now,next) {
     now.nodeValue=next.nodeValue;
     return;
   }
+  if(now.matches('select[data-storage-device]')){
+    // Live selectedIndex is a property, not just an HTML attribute. Never
+    // replace the focused select itself on hot-plug or changes from a pane.
+    const value=next.value;
+    now.disabled=next.disabled;
+    now.replaceChildren(...next.childNodes);
+    now.value=value;
+    return;
+  }
   if(now.hasAttribute('data-axis-start') || now.hasAttribute('data-axis-end'))return;
   const keep = key => key.startsWith('data-ww-') || (now.tagName==='DETAILS' && key==='open')
     || (now.tagName==='CANVAS' && (key==='width'||key==='height'));
@@ -138,7 +215,7 @@ function deviceCard(device, selected, expanded) {
   const icon = cluster ? 'cluster' : 'host';
   const measured = quality(tele.observation) === 'fresh';
   const studio = device.kind === 'Studio';
-  let metrics, note, memory;
+  let metrics, note, memory, storage, capacity;
   if (cluster) {
     metrics = `<span class="queue-counts"><span><b>${fmt(device.running_jobs)}</b>运行</span>
       <span><b>${fmt(device.queued)}</b>排队</span></span>`;
@@ -147,12 +224,12 @@ function deviceCard(device, selected, expanded) {
     const gpuLabel = tele.gpus?.length > 1 ? 'GPU 最高' : 'GPU';
     metrics = gauge('CPU', measured ? tele.cpu_percent : null, 'cpu')
       + gauge(gpuLabel, measured ? highestGpu(tele) : null, 'gpu');
-    const mem=tele.memory;
-    if(expanded && measured && finite(mem?.used_bytes) && finite(mem.total_bytes) && mem.total_bytes>0){
-      const amount=mem.used_bytes*100/mem.total_bytes;
-      metrics+=gauge('内存',amount,'ram');
-      memory='内存 '+pct(amount);
-    }
+    const ram = measured ? capacityPercent(tele.memory) : null;
+    memory = '内存 ' + pct(ram);
+    storage = storageReading(device);
+    const disk = storage.last ? null : storage.amount;
+    capacity = '存储 ' + pct(disk) + ' · ' + storage.summary;
+    metrics += gauge('内存', ram, 'ram') + gauge('存储', disk, 'storage');
     if (studio) note = studioWork(device);
     else if (tele.error || !measured) note = tele.error ? '硬件采样失败' : tele.observation?.observed_at ? '硬件采样过期' : '等待硬件采样';
     else note = tele.cpu_model || device.alias;
@@ -164,11 +241,11 @@ function deviceCard(device, selected, expanded) {
   const name=`<strong class="dc-name">${safe(device.title)}</strong>`;
   const footer=expanded && cluster && route && state!=='error' ? route : note;
   return `<a class="device-card ${icon}-card${studio?' studio-card':''}" data-id="${safe(device.id)}" href="${deviceHref(device.id)}"
-    aria-label="${safe([device.title,status,summary,memory,studio ? note : null].filter(Boolean).join(' · '))}" ${selected === device.id ? 'aria-current="page"' : ''}>
+    aria-label="${safe([device.title,status,summary,memory,capacity,studio ? note : null].filter(Boolean).join(' · '))}" ${selected === device.id ? 'aria-current="page"' : ''}>
     <span class="dc-top"><i class="device-icon icon-${icon}" aria-hidden="true"></i>${expanded?name:''}
       <span class="link-status ${state}"><i></i>${status}</span></span>
     ${expanded?'':name}
-    <span class="dc-metrics">${metrics}</span>${chart}
+    <span class="dc-metrics"${storage ? ' title="' + safe(storage.summary) + '"' : ''}>${metrics}</span>${expanded && storage ? `<span class="dc-storage-info" title="${safe(storage.summary)}">${safe(storage.summary)}</span>` : ''}${chart}
     <span class="dc-foot"><span>${safe(footer)}</span><i class="chevron" aria-hidden="true"></i></span>
     ${expanded && route && route!==footer ? `<span class="dc-route">${safe(route)}</span>` : ''}
   </a>`;
@@ -191,10 +268,12 @@ export function fleetPanel(devices, selected = null, expanded = false) {
     const fresh = quality(tele.observation) === 'fresh';
     const reading = isCluster(device) ? '运行 ' + fmt(device.running_jobs) + ' · 排队 ' + fmt(device.queued)
       : 'CPU ' + pct(fresh ? tele.cpu_percent : null) + ' · GPU ' + pct(fresh ? highestGpu(tele) : null);
+    const disk = isCluster(device) ? null : storageReading(device);
+    const capacities = disk ? '内存 ' + pct(fresh ? capacityPercent(tele.memory) : null) + ' · 存储 ' + pct(disk.last ? null : disk.amount) : '';
     const work = device.kind === 'Studio' ? ' · 运行 ' + fmt(device.running_jobs) : '';
-    return `<a href="${deviceHref(device.id)}" aria-label="${safe(device.title+'，'+label+'，'+reading+work)}"
+    return `<a href="${deviceHref(device.id)}" aria-label="${safe(device.title+'，'+label+'，'+reading+work+(capacities ? '，'+capacities : ''))}"
       ${selected === device.id ? 'aria-current="page"' : ''}><strong><i class="link-status ${state}"><i></i></i>${safe(device.title)}</strong>
-      <small>${reading}${work}</small></a>`;
+      <small>${reading}${work}</small>${capacities ? '<small>' + capacities + '</small>' : ''}</a>`;
   }).join('');
   return cards + '<nav class="compact-fleet" data-scroll-key="fleet-dock" aria-label="设备速览">' + dock + '</nav>';
 }
@@ -282,7 +361,7 @@ export function drawCharts(root, device, capturedAt) {
 
 function capacityMetric(title, sample, suffix) {
   const used = sample?.used_bytes, total = sample?.total_bytes;
-  const value = finite(used) && total > 0 ? bounded(100 * used / total) : null;
+  const value = capacityPercent(sample);
   return `<section class="instrument-card compact"><h3>${safe(title)} ${suffix ? '<small>' + safe(suffix) + '</small>' : ''}</h3>
     <div class="measure">${bytes(used)}<small> / ${bytes(total)}</small></div>
     <i class="gauge-track capacity-bar"><b style="width:${bounded(value)}%"></b></i></section>`;
@@ -320,7 +399,7 @@ function hardwarePanel(device) {
         ${gpus.length > 1 ? '<small class="muted-on-dark">曲线取各卡利用率最高值</small>' : ''}</section>
     </div><div class="compact-instruments">
       ${capacityMetric('内存', tele.memory, 'RAM')}
-      ${capacityMetric('磁盘', tele.disk, tele.disk?.path)}
+      ${storagePanel(device)}
       <section class="instrument-card compact net-panel"><h3>网络 <small>${safe(net?.interface || '')}</small></h3>
         <div><span>接收</span><b>${rate(net?.rx_bytes_s)}</b></div>
         <div><span>发送</span><b>${rate(net?.tx_bytes_s)}</b></div></section>

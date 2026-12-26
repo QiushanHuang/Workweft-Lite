@@ -2,6 +2,7 @@
 *.json
 !web/workspace-catalog.json
 !examples/demo.json
+!examples/development.json
 !examples/minimal.json
 *.jsonl
 *.ndjson

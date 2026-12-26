@@ -1,4 +1,4 @@
-import {request, scopedKey} from './scope.js';
+import {request, scopedKey, validProject} from './scope.js';
 import {viewPaused, waitForView, safe, fmt, href, deviceHref, percent, shortDate, pct, quality, isCluster} from './format.js';
 import {getUiPrefs, syncUiPrefs} from './navigation.js';
 import {linkStatus} from './devices.js';
@@ -149,6 +149,19 @@ export function initWorkspace(main, onChange) {
   let pending = stored(pendingKey) || {};
   let current = stored(cacheKey) || getUiPrefs();
   let editorMarkup = '';
+  const volumeKey = id => 'volume:' + id;
+  const volumes = () => Object.entries(current).filter(([key])=>key.startsWith('volume:')).sort();
+  let lastVolumes=volumes();
+  window.workweftStorage=Object.freeze({
+    get(id) {
+      const value=current[volumeKey(id)];
+      return validProject(id) && validProject(value) ? value : '';
+    },
+    set(id,value) {
+      if(!validProject(id) || (value!=='' && !validProject(value)))return;
+      if(window.workweftStorage.get(id)!==value)update({[volumeKey(id)]:value||null},false);
+    }
+  });
   let group = '', fields = [], dragKey = '', lastNav;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let stopped = false;
@@ -262,6 +275,11 @@ export function initWorkspace(main, onChange) {
   function paint(animate) {
     current = mergeWorkspace(base(),pending);
     cache(cacheKey,current);
+    const selectedVolumes=volumes();
+    if(!equal(lastVolumes,selectedVolumes)){
+      lastVolumes=selectedVolumes;
+      window.dispatchEvent(new Event('ww-storage-change'));
+    }
     layout(animate);
     drawEditor();
   }
@@ -464,7 +482,7 @@ export function boardShell() {
   return '<section class="project-page ww-home"><header class="hero proj-hero"><h1>项目看板</h1>'
     + '<div class="ww-home-actions"><button type="button" data-open-pair="monitor" title="并排查看任务和设备"><i class="scheme right" aria-hidden="true"></i>任务与设备</button>'
     + '<button type="button" data-proj-action="refresh">刷新数据</button></div></header><p class="proj-feedback" role="status"></p>'
-    + '<div data-wb-host></div><div class="ww-board">' + boardCards.map(([key,label,url]) =>
+    + '<div data-projects-panel></div><div data-wb-host></div><div class="ww-board">' + boardCards.map(([key,label,url]) =>
       '<section class="ww-card" data-ww-item="' + key + '"><header><h2>' + icon(key) + label + '</h2>'
       + (key === 'devices' ? '<time></time>' : '')
       + (url ? '<a href="' + url + '" aria-label="打开' + label + '">查看' + icon('arrow') + '</a>' : '')
@@ -490,10 +508,11 @@ export function fillBoard(main, catalog) {
     const metrics=' data-coverage="'+safe(JSON.stringify({present,missing,running,observed_at:project.source_observed_at}))+'"';
     return '<article class="ww-project"'+metrics+'><div class="ww-project-info"><div><h3><a href="' + path + '">' + safe(project.title || project.id)
       + '</a></h3><p>' + safe(project.category || project.description || '') + '</p>'
-      + '<time class="ww-index-clock">覆盖快照 ' + shortDate(project.source_observed_at) + '</time></div>'
+      + '<time class="ww-index-clock">' + (catalog.local?'规划更新 ':'覆盖快照 ') + shortDate(project.source_observed_at) + '</time></div>'
       + '<div class="ww-donut" style="--value:' + (coverage || 0) + '%" aria-label="数据覆盖率"><b>'
       + (coverage == null ? '—' : pct(coverage)) + '</b></div></div>'
-      + '<dl class="ww-totals">' + [['有数据',present],['缺失',missing],['运行中',running]]
+      + '<dl class="ww-totals">' + (catalog.local ? [['目标总数',total],['待处理',missing],['已完成',present]]
+        : [['有数据',present],['缺失',missing],['运行中',running]])
         .map(([label,value]) => '<div><dt>' + label + '</dt><dd>' + fmt(value) + '</dd></div>').join('') + '</dl>'
       + '<footer>'
       + '<a class="action-link" href="' + path + '/data">数据清单</a><a class="action-link primary-action" href="'
@@ -508,9 +527,9 @@ function taskRows(payload) {
     + (payload.tasks.map(task => {
       const hasTarget = task.target > 0 && Number.isFinite(task.done);
       return '<a class="ww-job" href="' + href(task.id) + '" title="' + safe(task.title) + '"><span>'
-        + safe(task.nav_title || task.title) + '</span><span class="ww-job-amount">' + fmt(task.done) + ' / ' + fmt(task.target)
+        + (task.local_plan?'本地规划 · ':'') + safe(task.nav_title || task.title) + '</span><span class="ww-job-amount">' + fmt(task.done) + ' / ' + fmt(task.target)
         + '</span><span class="ww-meter" '+(hasTarget?'role="meter" aria-label="完成进度" aria-valuemin="0" aria-valuemax="'+task.target+'" aria-valuenow="'+task.done+'"':'aria-label="进度待核"')+'><i style="width:' + (hasTarget ? percent(task.done,task.target) : 0)
-        + '%"></i></span><time title="上游观测时间">' + shortDate(task.observed_at) + '</time></a>';
+        + '%"></i></span><time title="' + (task.local_plan?'最近记录时间':'上游观测时间') + '">' + shortDate(task.observed_at) + '</time></a>';
     }).join('') || '<p>暂无当前任务</p>');
 }
 
@@ -523,7 +542,7 @@ function deviceRows(payload) {
       : (device.kind === 'Studio' ? '运行 ' + fmt(device.running_jobs) + ' · ' : '') + 'CPU ' + pct(cpu);
     return '<a class="ww-device" href="' + deviceHref(device.id) + '"><b>' + safe(device.title)
       + '</b><span class="ww-state ' + safe(state) + '">' + safe(label) + '</span><span class="ww-readout">' + load + metric + '</span></a>';
-  }).join('') || '<p>等待设备观测</p>';
+  }).join('') || '<p>本项目未附设备读数</p>';
 }
 
 function researchCard(report) {
@@ -553,7 +572,7 @@ export function refreshBoard(main, telemetryOnly = false) {
       const payload = await response.json();
       if (epoch !== boardEpoch) return;
       const stamp = root.querySelector('[data-ww-item="devices"] time');
-      if (stamp && payload.captured_at) stamp.textContent = '采集 ' + shortDate(payload.captured_at);
+      if (stamp && payload.captured_at) stamp.textContent = payload.devices?.length?'采集 ' + shortDate(payload.captured_at):'';
       for (const [key, render] of Object.entries(cards)) drawCard(root,key,render(payload));
       if (path==='workweft/board') root.dispatchEvent(new CustomEvent('wb-telemetry',{detail:payload}));
     } catch {

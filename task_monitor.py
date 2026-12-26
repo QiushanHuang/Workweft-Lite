@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sys
 import threading
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 import webbrowser
 
 ROOT = Path(__file__).resolve().parent
@@ -19,10 +19,11 @@ if __name__ == "__main__":
 from annotation_bridge import BRIDGE_SOURCE
 from annotations import AnnotationStore
 from dashboard import Boards, atomic_write, board_summary, markdown, reader, research_summary
-from snapshots import SnapshotSource, unique
+from projects import ProjectCatalog, sources
+from snapshots import identifier, unique
 from workspace_prefs import WorkspacePreferences, canonical_json
 
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 HTTP_TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
               ".js": "text/javascript; charset=utf-8", ".png": "image/png",
               ".json": "application/json; charset=utf-8"}
@@ -48,29 +49,19 @@ def static_assets():
     return assets
 
 
-class Dashboard(ThreadingHTTPServer):
-    request_queue_size = 32
-
-    def __init__(self, source, state=DEFAULT_STATE, port=8765):
-        self.source = source
-        self.assets = static_assets()
+class ProjectView:
+    """Per-project stores and response cache, preserving 1.4 state paths."""
+    def __init__(self, state, mode, project_id):
         self.serial_lock = threading.Lock()
         self.serial_data = self.serial_result = None
-        mode = "demo" if source.demo else "file"
-        project_dir = Path(state) / (mode + "-" + sha256(source.project_id.encode()).hexdigest()[:24])
+        project_dir = Path(state) / (mode + "-" + sha256(project_id.encode()).hexdigest()[:24])
         self.scope = sha256(os.fsencode(project_dir.resolve())).hexdigest()[:24]
-        for url in ("/", "/pane/", "/split/"):
-            raw, kind, _ = self.assets[url]
-            meta = f'<meta name="ww-scope" content="{self.scope}">'.encode()
-            body = raw.replace(b"<head>", b"<head>" + meta, 1)
-            self.assets[url] = body, kind, fingerprint(body)
+        if project_dir.is_symlink():
+            raise OSError("Linked project stores are not supported")
         project_dir.mkdir(mode=0o700, exist_ok=True, parents=True)
         self.workspace = WorkspacePreferences(project_dir, atomic_write)
         self.notes = AnnotationStore(project_dir)
         self.boards = Boards(project_dir)
-        super().__init__(("127.0.0.1", port), Handler)
-        self.host = "127.0.0.1:" + str(self.server_port)
-        self.origin = "http://" + self.host
 
     def current(self, data):
         with self.serial_lock:
@@ -79,6 +70,35 @@ class Dashboard(ThreadingHTTPServer):
                 self.serial_result = body, fingerprint(body)
                 self.serial_data = data
             return self.serial_result
+
+
+class Dashboard(ThreadingHTTPServer):
+    request_queue_size = 32
+
+    def __init__(self, source, state=DEFAULT_STATE, port=8765, project=None):
+        inputs = source if isinstance(source, list) else [source]
+        self.catalog = ProjectCatalog(inputs, state, project)
+        self.state = Path(state)
+        self.collection = sha256(os.fsencode(self.catalog.path.parent.resolve())).hexdigest()[:24]
+        self.assets = static_assets()
+        self.views = {}
+        self.views_lock = threading.Lock()
+        default = self.view(self.catalog.default)
+        self.scope, self.workspace = default.scope, default.workspace
+        super().__init__(("127.0.0.1", port), Handler)
+        self.host = "127.0.0.1:" + str(self.server_port)
+        self.origin = "http://" + self.host
+
+    def view(self, key):
+        with self.views_lock:
+            if key not in self.views:
+                self.views[key] = ProjectView(self.state, self.catalog.origin(key), key)
+            return self.views[key]
+
+    def notify_catalog(self):
+        with self.views_lock:
+            for view in self.views.values():
+                view.workspace.notify("/api/v1/projects")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -138,6 +158,16 @@ class Handler(BaseHTTPRequestHandler):
     do_HEAD = do_GET
     do_POST = do_GET
 
+    def action(self):
+        lengths = self.headers.get_all("Content-Length", [])
+        if (len(lengths) != 1 or not re.fullmatch(r"[0-9]{1,6}", lengths[0])
+                or int(lengths[0]) > 65536 or self.headers.get_content_type() != "application/json"):
+            raise ValueError("Expected small JSON action")
+        raw = self.rfile.read(int(lengths[0]))
+        if len(raw) != int(lengths[0]):
+            raise ValueError("Incomplete action")
+        return json.loads(raw.decode(), object_pairs_hook=unique)
+
     def dispatch(self):
         app = self.server
         post = self.command == "POST"
@@ -149,27 +179,69 @@ class Handler(BaseHTTPRequestHandler):
         path = url.path
         if url.scheme or url.netloc or url.fragment or len(self.path) > 8192:
             return self.failure("无效地址")
-        if post and path not in ("/api/v1/refresh", "/api/v1/workspace", "/api/v1/annotations", "/api/v1/observer"):
+        if post and path not in ("/api/v1/refresh", "/api/v1/workspace", "/api/v1/annotations", "/api/v1/observer", "/api/v1/projects"):
             return self.failure("不支持该操作", 405)
+        shell = path in ("/", "/pane/", "/split/")
+        catalog = app.catalog
+        ids = self.headers.get_all("X-Workweft-Project", [])
+        if not post and url.query:
+            params = parse_qs(url.query, keep_blank_values=True, max_num_fields=16)
+            selected = params.pop("project", [])
+            if selected:
+                if len(selected) > 1 or (ids and selected != ids):
+                    return self.failure("请指定一个项目")
+                ids = selected
+                url = url._replace(query=urlencode(params, doseq=True))
+        if len(ids) > 1:
+            return self.failure("请指定一个项目")
+        collection = self.headers.get_all("X-Workweft-Collection", [])
+        if collection and collection != [app.collection]:
+            return self.failure("本机项目清单已切换，请重新加载页面再操作", 412)
+        key = identifier(ids[0]) if ids else catalog.initial() if shell else catalog.default
+        if key not in catalog.inputs and key not in catalog.ids():
+            if shell:
+                body = ('<!doctype html><meta charset="utf-8"><title>未找到项目</title>'
+                        '<p>当前清单没有这个项目，请确认启动的输入文件。</p><a href="/#projects">返回项目看板</a>')
+                return self.send(404, body.encode(), HTTP_TYPES[".html"], frame=path == "/pane/")
+            return self.failure("未找到指定项目，请返回项目看板", 404)
+        view = app.view(key)
+        self.workspace = view.workspace
         scope = self.headers.get_all("X-Workweft-Scope", [])
         writes = post and path != "/api/v1/refresh"
-        if (writes or scope) and scope != [app.scope]:
+        if (writes or scope) and scope != [view.scope]:
             return self.failure("本机项目已切换，请重新加载页面再操作", 412)
         if path in app.assets:
             body, kind, tag = app.assets[path]
+            if shell:
+                meta = (f'<meta name="ww-scope" content="{view.scope}">'
+                        f'<meta name="ww-project" content="{key}">'
+                        f'<meta name="ww-collection" content="{app.collection}">').encode()
+                body = body.replace(b"<head>", b"<head>" + meta, 1)
+                tag = fingerprint(body)
             return self.send(200, body, kind, etag=tag, frame=path == "/pane/")
         if path == "/api/v1/health":
-            return self.send_json(dict(version=VERSION, source="demo" if app.source.demo else "file"))
+            return self.send_json(dict(version=VERSION, source=catalog.origin(key)))
         if path in ("/api/v1/workspace", "/api/v1/annotations"):
             if self.command == "HEAD":
                 return self.failure("请使用 GET", 405)
-            store = app.workspace if path.endswith("workspace") else app.notes
+            store = view.workspace if path.endswith("workspace") else view.notes
             return store.serve(self, url)
         if post and url.query:
             return self.failure("不支持写入查询参数")
-        data = app.source.read(force=post and path == "/api/v1/refresh")
+        if path == "/api/v1/projects":
+            if not post:
+                return self.send_json(dict(catalog.index(), current=key))
+            action = self.action()
+            try:
+                result, status = catalog.change(key, action)
+            except ValueError as exc:
+                return self.failure(str(exc))
+            if status == 200 and action["action"] != "select":
+                app.notify_catalog()
+            return self.send_json(result, status)
+        data = catalog.read(key, force=post and path == "/api/v1/refresh")
         if path == "/api/v1/current" or (post and path == "/api/v1/refresh"):
-            body, tag = app.current(data)
+            body, tag = view.current(data)
             return self.send(200, body, HTTP_TYPES[".json"], etag=tag)
         if path == "/api/v1/research":
             return self.send_json(research_summary(data))
@@ -179,24 +251,20 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, markdown(data), "text/markdown; charset=utf-8", download=True)
         if path == "/api/v1/observer":
             if not post:
-                return self.send_json(app.boards.read(data))
-            lengths = self.headers.get_all("Content-Length", [])
-            if (len(lengths) != 1 or not re.fullmatch(r"[0-9]{1,6}", lengths[0])
-                    or int(lengths[0]) > 65536 or self.headers.get_content_type() != "application/json"):
-                return self.failure("看板操作需要不超过 64 KiB 的 JSON")
-            action = json.loads(self.rfile.read(int(lengths[0])).decode(), object_pairs_hook=unique)
+                return self.send_json(view.boards.read(data))
+            action = self.action()
             try:
-                result, status = app.boards.change(data, action)
+                result, status = view.boards.change(data, action)
             except ValueError as exc:
                 return self.failure(str(exc))
             if status == 200 and action.get("action") != "preview_board":
-                app.workspace.notify(path)
+                view.workspace.notify(path)
             return self.send_json(result, status)
         match = re.fullmatch(r"/api/v1/research/evidence/([a-f0-9]{24})", path)
         if match:
             for report in data["reports"]:
                 if match[1] == report["fingerprint"]:
-                    prefs = parse_qs(url.query, max_num_fields=2)
+                    prefs = parse_qs(url.query, max_num_fields=3)
                     body = reader(report, prefs.get("size", ["normal"])[0], prefs.get("width", ["standard"])[0])
                     return self.send(200, body, HTTP_TYPES[".html"], frame=True, reading=True)
             return self.failure("报告版本已更新，请刷新页面", 404)
@@ -217,30 +285,34 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("serve", "tui", "validate", "snapshot"):
         cmd = commands.add_parser(name)
-        cmd.add_argument("--input", type=Path, help="v1 JSON file (default: synthetic demo)")
+        cmd.add_argument("--input", type=Path, action="append", help="v1 JSON file, repeat per project (default: two demos)")
+        cmd.add_argument("--project", help="project ID (default: first input)")
+        cmd.add_argument("--state", type=Path, default=DEFAULT_STATE if name == "serve" else None,
+                         help="local state directory, opt into local plans for read commands")
         if name == "serve":
             cmd.add_argument("--port", type=int, default=0, help="loopback port, 0 chooses a free port")
             cmd.add_argument("--open", action="store_true", help="open the local page in a browser")
-            cmd.add_argument("--state", type=Path, default=DEFAULT_STATE, help="local state directory")
         if name == "tui":
             cmd.add_argument("--interval", default="20s")
             cmd.add_argument("--once", action="store_true")
             cmd.add_argument("--device")
     args = parser.parse_args(argv)
     try:
-        source = SnapshotSource(args.input)
-        data = source.read()
+        inputs = sources(args.input)
+        catalog = ProjectCatalog(inputs, args.state, args.project)
         if args.command == "validate":
-            print(f'OK · {data["project"]["id"]} · {len(data["tasks"])} tasks · {len(data["devices"])} devices')
+            for key in [args.project] if args.project else catalog.ids():
+                data = catalog.read(key)
+                print(f'OK · {key} · {len(data["tasks"])} tasks · {len(data["devices"])} devices')
         elif args.command == "snapshot":
-            sys.stdout.buffer.write(markdown(data))
+            sys.stdout.buffer.write(markdown(catalog.read()))
         elif args.command == "tui":
             import monitor_tui
-            return monitor_tui.run(source.read, monitor_tui.parse_interval(args.interval), args.once, args.device)
+            return monitor_tui.run(lambda force: catalog.read(force=force), monitor_tui.parse_interval(args.interval), args.once, args.device)
         else:
             if not 0 <= args.port <= 65535:
                 parser.error("port must be 0–65535")
-            with Dashboard(source, args.state, args.port) as server:
+            with Dashboard(inputs, args.state, args.port, args.project) as server:
                 print(server.origin + "/", flush=True)
                 if pid := os.environ.get("WORKWEFT_LITE_PARENT_PID"):
                     threading.Thread(target=watch_parent, args=(server, int(pid)), daemon=True).start()

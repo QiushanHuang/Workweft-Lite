@@ -15,7 +15,7 @@ const title = (label, actions='') => `<header class="hero lite-head"><h1>${safe(
 export function projectPage(data, list) {
   const p = data.project;
   const tabs = action('#projects/'+p.id,list?'项目详情':'项目概览') + action('#projects/'+p.id+'/data','数据清单');
-  const intro = title(p.title,tabs);
+  const intro = title(p.title,tabs+'<button type="button" data-handoff>复制 AI 交接</button><button type="button" data-plan="add_task">添加任务</button>');
   if (list) {
     return intro + data.tasks.map(task=>`<section class="detail-panel"><header class="section-head">
       <h2>${safe(task.title)}</h2>${action(href(task.id),'打开任务')}</header>
@@ -34,7 +34,7 @@ export function projectPage(data, list) {
 }
 
 function taskCard(task) {
-  return `<a class="lite-task" href="${href(task.id)}"><strong>${safe(task.title)}</strong>
+  return `<a class="lite-task" href="${href(task.id)}"><strong>${task.local_plan?'本地规划 · ':''}${safe(task.title)}</strong>
     <span>${fmt(task.done)} / ${fmt(task.target)}</span><span class="ww-meter"><i style="width:${percent(task.done,task.target)}%"></i></span>
     <time>${shortDate(task.observed_at)}</time></a>`;
 }
@@ -83,7 +83,7 @@ function detail(data, task, id) {
   const list = i.jobs || [];
   const labels = {running:'运行',queued:'排队',done:'已完成',failed:'失败'};
   return `<header class="hero lite-head" data-note-task="${task.id}">
-   <h1>${safe(i.title)}</h1><div>${action(href(task.id),'返回任务')}<button data-new-task-note>任务便签</button></div></header>
+   <h1>${task.local_plan?'本地规划 · ':''}${safe(i.title)}</h1><div>${action(href(task.id),'返回任务')}<button data-new-task-note>任务便签</button></div></header>
    <p class="lite-summary">${safe(group.title)} · ${fmt(i.done)} / ${fmt(i.target)} · 运行 ${i.running} · 排队 ${i.queued} · 失败 ${i.failed}</p>
    <section class="job-panel detail-panel"><header class="section-head"><h2>作业记录</h2><span>${list.length} 条</span></header>
    ${list.length?`<div class="table-scroll"${scrollRegion('作业记录')}><table class="data-table">
@@ -95,19 +95,22 @@ function detail(data, task, id) {
 }
 
 export function taskPage(data,task,id) {
-  if(!task)return title('任务总览',action('#history','历史任务'))+empty('暂无当前任务');
+  if(!task)return title('任务总览',action('#history','历史任务')+'<button type="button" data-plan="add_task">添加任务</button>')+empty('暂无当前任务');
   if(id)return detail(data,task,id);
   const tasks=data.tasks.filter(t=>!t.archived);
   const tabs=task.archived?action('#history','历史任务'):tasks.length>1?tasks.map(t=>
     `<a class="action-link" href="${href(t.id)}"${t.id===task.id?' aria-current="page"':''}>${safe(t.title)}</a>`).join(''):'';
   const value=percent(task.done,task.target);
-  const detailTitle = task.archived ? '已归档 · ' + task.title : task.title;
+  const detailTitle = (task.archived ? '已归档 · ' : task.local_plan ? '本地规划 · ' : '') + task.title;
   const progress=task.history?.length?`<details class="task-operations" data-persist="history">
       <summary>进度曲线 · ${task.history.length} 条历史采样</summary>
       ${renderChart({kind:'trend',source:task.id},{tasks:[task]})}</details>`:'';
   return `<nav class="lite-links task-switch" aria-label="切换任务">${tabs}</nav>
     <header class="hero lite-head" data-note-task="${task.id}"><h1>${safe(detailTitle)}</h1>
-      <div><time>${shortDate(task.observed_at)}</time><button data-new-task-note>任务便签</button></div></header>
+      <div><time>${shortDate(task.observed_at)}</time>
+      ${task.local_plan?`<button type="button" data-plan="set_progress" data-item="${task.id}">更新进度</button>`:'<button type="button" data-plan="add_task">添加任务</button>'}
+      <button type="button" data-handoff="${task.id}">复制 AI 交接</button><button data-new-task-note>任务便签</button></div></header>
+    ${task.local_plan?'<p class="lite-summary">手动记录的进度，不会提交作业。</p>':''}
     ${task.description?'<p class="lite-summary">'+safe(task.description)+'</p>':''}
     <section class="metrics lite-metrics" aria-label="任务进度">
       <div class="lite-done"><span>已完成 <b>${task.target?pct(value):'—'}</b></span>
@@ -143,7 +146,7 @@ export function reportsPage(data, route, id, library) {
   }
   if(!report)return head+empty(id?'该报告已不在当前快照中':'本快照没有报告');
   const {readerSize='normal',readerWidth='standard'}=document.documentElement.dataset;
-  const url='/api/v1/research/evidence/'+report.fingerprint+'?size='+encodeURIComponent(readerSize)+'&width='+encodeURIComponent(readerWidth);
+  const url='/api/v1/research/evidence/'+report.fingerprint+'?project='+encodeURIComponent(data.project.id)+'&size='+encodeURIComponent(readerSize)+'&width='+encodeURIComponent(readerWidth);
   const catalog=`<aside class="catalog-aside">
     ${library?'<label class="filters">查找<input type="search" data-filter-list=".catalog-scroll" placeholder="标题或摘要"></label>':''}
     <div class="catalog-scroll">${reports.map(r=>`<a href="#${library?'library':'research'}/report/${r.id}"

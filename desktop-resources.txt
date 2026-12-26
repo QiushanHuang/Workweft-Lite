@@ -3,7 +3,9 @@ annotations.py
 dashboard.py
 desktop-resources.txt
 examples/demo.json
+examples/development.json
 observer_boards.py
+projects.py
 snapshots.py
 task_monitor.py
 web/activity.css
@@ -26,6 +28,7 @@ web/lite.css
 web/navigation.js
 web/notes.css
 web/notes.js
+web/projects.js
 web/scope.js
 web/split-entry.js
 web/split-model.js

@@ -64,10 +64,10 @@ export function observerCard(card, data) {
     return '<div class="cx-board">'+entries.slice(0,5).map(row=>
       '<a href="#agents/chats?thread='+encodeURIComponent(row.id)+'"><strong>'+safe(row.title)+'</strong><small>'
       +safe(row.goal?.label||'对话')+' · '+shortDate(row.goal?.at||row.updated_at)+'</small></a>').join('')
-      +anchor('#agents/chats','查看全部对话')+'</div>';
+      +anchor('#agents/chats','查看本项目对话')+'</div>';
   }
   if (!sources.length) return '<p>' + (card.source ? '绑定的来源已不可用' : '尚未选择观察来源')
-    + '</p>' + anchor('#agents/chats','查看项目对话');
+    + '</p>' + anchor('#agents/chats','查看本项目对话');
   return sources.slice(0,card.source ? 1 : 5).map(s =>
     '<section class="wb-source"><strong>' + safe(s.title || s.id) + '</strong><p>'
     + safe(statusText(s)) + ' · <time>' + shortDate(s.updated_at) + '</time></p>'
@@ -247,7 +247,7 @@ export function mountBoards(host,{project,scope}) {
       + button('create','＋ 新建看板','class="wb-primary" aria-haspopup="dialog"')
       + button('describe','描述布局')
       + (data.proposal ? button('proposal','预览提案','class="wb-primary"') : '')
-      + '<span class="wb-links">' + anchor('#agents/observer','Agent 观察') + anchor('#agents/observer/brief','项目简报') + '</span>';
+      + '<span class="wb-links">' + anchor('#agents/chats','项目对话') + anchor('#agents/observer','Agent 观察') + anchor('#agents/observer/brief','项目简报') + '</span>';
     const draft = edit.draft;
     const existing = data.boards.find(b => b.id === draft.id);
     const canAdd = draft.cards.length < maxCards;

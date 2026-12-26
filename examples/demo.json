@@ -3428,6 +3428,26 @@
             "cpu_percent": 258,
             "rss_bytes": 3221225472
           }
+        ],
+        "storage_volumes": [
+          {
+            "id": "system",
+            "title": "系统盘",
+            "path": "/",
+            "kind": "system",
+            "total_bytes": 1099511627776,
+            "used_bytes": 472446402560,
+            "free_bytes": 627065225216
+          },
+          {
+            "id": "archive",
+            "title": "影像资料盘",
+            "path": "/media/aurora",
+            "kind": "external",
+            "total_bytes": 4398046511104,
+            "used_bytes": 3298534883328,
+            "free_bytes": 1099511627776
+          }
         ]
       },
       "running_jobs": 11

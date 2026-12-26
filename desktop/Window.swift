@@ -192,8 +192,13 @@ final class WorkspaceWindow: NSWindowController, NSWindowDelegate, NSToolbarDele
                                     in: nil, in: .page, completionHandler: nil)
             return
         }
-        if let url = URL(string: endpoint.origin + "/#" + route), endpoint.contains(url) {
-            open(url)
+        // Keep the project selected in this tab, even when another window
+        // has since changed the startup project.
+        let page = currentURL
+        let base = endpoint.contains(page) && page.path == "/" ? page : endpoint.home
+        if var parts = URLComponents(url: base, resolvingAgainstBaseURL: false) {
+            parts.fragment = route
+            if let url = parts.url, endpoint.contains(url) { open(url) }
         }
     }
 

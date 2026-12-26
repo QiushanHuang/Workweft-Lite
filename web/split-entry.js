@@ -1,4 +1,4 @@
-import {scopedKey} from './scope.js';
+import {collection, projectId, projectURL} from './scope.js';
 import {label,validRoute,leaf,pair,serialize,deserialize,leaves} from './split-model.js';
 
 // Keep the original cascade order but skip unrelated route sheets.
@@ -26,7 +26,7 @@ function start(mode) {
   if (!['right','down','mix','grid'].includes(mode)) return;
   options.hidePopover?.();
   if (document.documentElement.hasAttribute('data-board-draft')) return warn();
-  location.assign('/split/?mode='+mode+hash());
+  location.assign('/split/?project='+projectId+'&mode='+mode+hash());
 }
 function panel() {
   document.documentElement.dataset.pane='true';
@@ -50,7 +50,7 @@ function panel() {
     focus.querySelector('path').setAttribute('d', zoom ? 'M6 2v4H2m12 0h-4V2M2 10h4v4m4 0v-4h4' : 'M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4');
   },warn);
   if (!controller) {
-    location.replace('/'+hash());
+    location.replace(projectURL(projectId,hash(),false));
     return;
   }
   window.wwPane = controller;
@@ -91,7 +91,7 @@ function panel() {
     if (!validRoute(link.hash)) return;
     if (link.target==='_blank' || e.ctrlKey || e.metaKey || e.shiftKey) {
       const old = link.getAttribute('href');
-      link.href='/'+link.hash;
+      link.href=projectURL(new URLSearchParams(link.search).get('project')||projectId,link.hash,false);
       setTimeout(()=>link.setAttribute('href',old),0);
     } else if (link.pathname==='/') {
       e.preventDefault();
@@ -104,7 +104,7 @@ if (isPane) panel();
 else {
   window.workweftSplit = Object.freeze({act:start});
   const latest=()=>{
-    try{return deserialize(sessionStorage.getItem(scopedKey('ww.last-desk.v1')))}catch{return null}
+    try{return deserialize(sessionStorage.getItem('ww.last-desk.v1:'+collection))}catch{return null}
   };
   options.addEventListener('beforetoggle',event=>{
     if(event.newState!=='open')return;
@@ -129,6 +129,6 @@ else {
       const second=leaf(2,monitor?'#devices':hash().startsWith('#research')?'#/':'#research');
       saved={tree:pair(vertical?'y':'x',first,second,vertical ? .5 : .58),active:first,zoom:false};
     }
-    location.assign('/split/'+serialize(saved.tree,saved.active,saved.zoom));
+    location.assign('/split/?project='+projectId+serialize(saved.tree,saved.active,saved.zoom));
   });
 }

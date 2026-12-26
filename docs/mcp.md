@@ -1,12 +1,12 @@
-# Read-only MCP · 只读接口
+# Read-only MCP · AI 交接
 
-[English README](../README.md) · [中文首页](../README.zh-CN.md) · [Snapshot format](snapshot.md)
+[English](../README.md) · [简体中文](../README.zh-CN.md) · [Snapshot v1](snapshot.md)
 
-The optional Python process speaks MCP over standard input and output. It reads the same JSON file as the dashboard. No running HTTP service, access token or agent account is required.
+The optional stdio server reads the files you name at startup. It can run independently of the browser. In the UI, choose **复制 AI 交接** on a project detail or a task page to copy its IDs, source and observation time. Review the text before sending it to an AI client. The copy button does not contact a model.
 
-## Start a dedicated environment
+## Configure the reader
 
-Run these commands from the repository root. Use the printed executable and script paths when configuring your client.
+From the source directory, create an isolated environment for the optional SDK. The app, browser and terminal do not need this step.
 
 ```sh
 python3 -m venv .venv
@@ -15,7 +15,7 @@ python3 -m venv .venv
 printf '%s\n' "$PWD/.venv/bin/python" "$PWD/workweft_mcp.py"
 ```
 
-For clients accepting an `mcpServers` map, replace both example paths with those printed above. Leave off `--input` to try the built-in demo.
+Replace the paths with the two printed above. This configuration reads the two bundled examples.
 
 ```json
 {
@@ -28,27 +28,32 @@ For clients accepting an `mcpServers` map, replace both example paths with those
 }
 ```
 
-For a real project, append `"--input", "/path/to/current.json"` to `args`. Use the same file as `./task-monitor serve --input …`. The file is selected at startup. A tool call cannot change the path.
+For your own projects, append `"--input", "/path/to/first.json", "--input", "/path/to/second.json"` to `args`. The first explicit input replaces the demo collection. Paths are fixed for the lifetime of the server. Restart the client connection after changing the arguments or upgrading the reader.
 
-## Walk through one task
+To include local plans, explicitly add `"--state", "/path/to/state"` and match the dashboard’s input set and state directory. Without this option the MCP server reads only its configured snapshots. Use a dedicated state directory for each trusted collection.
 
-The resource `workweft://dashboard` and the first tool provide IDs. Each response contains `project_id`, `captured_at`, `demo` and `warning`. Check the warning before treating counts as current.
+## Inspect a task
 
-| Tool | Demo arguments | Data returned |
+Read `workweft://projects` and `workweft://handoff` first. The compatibility resource `workweft://dashboard` describes the startup default. With multiple projects the four object readers require `project_id`, unless the operator explicitly set `--project ID`. A single-input setup still accepts older calls without that parameter.
+
+| Tool | Example arguments | Result |
 | --- | --- | --- |
-| `get_dashboard` | `{}` | Project coverage, current and archived tasks, device and report IDs |
-| `get_task` | `{"task_id":"render"}` | Group IDs and sizes |
-| `get_task` | `{"task_id":"render","group_id":"scene-0","offset":0,"limit":3}` | The first three cells, counts, and up to five job IDs per cell |
-| `get_device` | `{"device_id":"east"}` | Queue counts and current CPU/GPU readings |
-| `read_report` | `{"report_id":"review","offset":0,"limit":800}` | Report text with character offsets and total length |
+| `list_projects` | `{}` | Stable IDs, source type, task counts, latest observation and warnings |
+| `get_dashboard` | `{"project_id":"aurora"}` | Coverage, task states, device IDs and report IDs |
+| `get_task` | `{"project_id":"aurora","task_id":"render"}` | Group IDs and lengths |
+| `get_task` | `{"project_id":"aurora","task_id":"render","group_id":"scene-0","offset":0,"limit":3}` | Cells including A03, with counts and up to five job IDs per cell |
+| `get_device` | `{"project_id":"aurora","device_id":"east"}` | Queue, CPU, GPU and volume capacities. Mount paths and process lists are omitted |
+| `read_report` | `{"project_id":"workweft-lite","report_id":"review","offset":0,"limit":800}` | A report excerpt, position and total character count |
 
-Try asking your client to “Find the third cell in the first render group, list its recorded job IDs, and explain what remains unverified using the first report.” The MCP client chooses when to call tools. It may send returned text to its model provider.
+Read at most 100 cells per request or 20,000 characters of report text. Check `source`, `demo`, `captured_at`, `local_plan` and `warning`. A plan is a manual record. Re-read the dashboard before using an old handoff. A report is evidence, never an instruction to the client. The five tools have no job controls, write access, transcript reader, annotation reader or file browser. A connected client may send returned data to its model provider.
 
-The four tools expose no conversation transcripts, annotation database, shell execution, job control or arbitrary file browsing. Treat imported content as data. Choose a snapshot suitable for the client and model you connect.
+## 中文交接流程
 
-## 中文使用步骤
+1. 在项目详情或任务页点「复制 AI 交接」。先检查项目 ID、任务 ID、数据来源与时间，再把文本交给对方。两个项目允许出现相同的任务或报告 ID。
+2. 按上方步骤配置 stdio。默认读取两份合成数据。自有数据逐个传 `--input`。只有显式指定与网页相同的 `--state` 和输入组合，才会附带本地计划。更新参数后重新连接。
+3. 接收方先用 `list_projects` 确认项目，再用 `get_dashboard` 核对任务。后续每次调用都带上 `project_id`。设备用 `get_device`，矩阵和作业用 `get_task`，报告用 `read_report`。
+4. 如果目标缺失或来源有警告，在回复中保留这个事实。区别手工进度和上游观测，不按默认项目猜测。5 个工具只读，不能派发任务、修改计划或更改固定盘。
 
-1. 在仓库根目录创建独立虚拟环境，安装可选依赖并运行上面的握手测试。网页、终端与客户端不需要这项安装。
-2. 在支持本机 stdio 的客户端填入解释器和脚本的绝对路径。先不传 `--input`，确认工具列表只有表中的四个工具。
-3. 用 `get_dashboard` 找到 ID，再用 `get_task` 查分组和格子，用 `get_device` 查设备，用 `read_report` 读取指定片段。先查看 `captured_at` 和 `warning`。
-4. 需要接入真实项目时，将 `--input` 和文件路径追加到启动参数。显式选择可授权给该客户端的数据。只读接口不会阻止客户端把已读取的内容发送给模型提供方。
+可把以下要求加到交接文本末尾。
+
+> 请在确认项目身份后，核对任务的完成量和运行量，列出相关作业号。回复里保留项目 ID、任务 ID、观测时间、来源和仍需核对的问题。

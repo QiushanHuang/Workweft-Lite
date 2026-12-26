@@ -68,10 +68,28 @@ final class WorkspaceTests: NSObject, NSApplicationDelegate {
         try await wait("project page and native shell") {
             await js(window, "location.hash === '#projects' && document.documentElement.dataset.native === 'mac' && !!window.workweftSplit")
         }
-        _ = await js(window, "document.querySelector('a[download][href=\"/snapshot.md\"]').click();true")
-        try await wait("download progress Markdown without replacing the page") {
+        try await wait("switchable synthetic project directory") {
+            await js(window, "document.querySelector('[data-project-select]')?.options.length === 2")
+        }
+        _ = await js(window, """
+        (() => {const s=document.querySelector('[data-project-select]');
+         s.value='workweft-lite';s.dispatchEvent(new Event('change',{bubbles:true}));return true})()
+        """)
+        try await wait("switch the project before exporting") {
+            await js(window, "document.querySelector('[data-project-select]')?.value==='workweft-lite' && new URL(document.querySelector('a[download]#markdown').href).searchParams.get('project')==='workweft-lite'")
+        }
+        window.visit(routes[3])
+        try await wait("menu honours the project in this tab") {
+            await js(window, "location.hash==='#/' && location.search.includes('project=workweft-lite') && document.querySelector('#markdown')?.search==='?project=workweft-lite'")
+        }
+        window.visit(routes[0])
+        try await wait("scoped Markdown download link") {
+            await js(window, "location.hash==='#projects' && document.querySelector('a[download]#markdown')?.search==='?project=workweft-lite'")
+        }
+        _ = await js(window, "document.querySelector('a[download]#markdown').click();true")
+        try await wait("download the selected project's Markdown without replacing the page") {
             guard let body = try? String(contentsOf: destination, encoding: .utf8) else { return false }
-            return !body.isEmpty && !body.hasPrefix("<!") && window.web.url?.fragment == "projects"
+            return body.hasPrefix("# Workweft Lite") && !body.contains("Aurora") && window.web.url?.fragment == "projects"
         }
         let original = window.web
         _ = await js(window, """

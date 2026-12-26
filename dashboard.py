@@ -40,7 +40,7 @@ def board_summary(data):
         d["telemetry"] = select(device.get("telemetry", {}), "cpu_percent observation")
         devices.append(d)
     return {**select(data, "captured_at collection_error"), "devices": devices,
-            "tasks": [select(t, "id title nav_title done target observed_at") for t in active_tasks(data)]}
+            "tasks": [select(t, "id title nav_title done target observed_at local_plan") for t in active_tasks(data)]}
 
 
 def research_summary(data):
@@ -51,7 +51,7 @@ def research_summary(data):
 
 
 def observer_summary(data, saved):
-    tasks = [select(t, "id title done target running queued observed_at quality history") for t in active_tasks(data)]
+    tasks = [select(t, "id title done target running queued observed_at quality history local_plan") for t in active_tasks(data)]
     devices = []
     for d in data["devices"]:
         cluster = d["kind"] == "Slurm"
@@ -127,10 +127,12 @@ def markdown(data):
     lines = ["# " + cell(data["project"]["title"]), "", data["captured_at"], ""]
     if data["demo"]:
         lines.extend(["> Synthetic demo · 合成演示", ""])
+    if data.get("local_project"):
+        lines.extend(["> 本地规划 · 仅记录，不执行或调度", ""])
     if data.get("collection_error"):
         lines.extend(["> " + data["collection_error"], ""])
     for task in data["tasks"]:
-        lines.extend(["## " + cell(task["title"]), "",
+        lines.extend(["## " + ("本地规划 · " if task.get("local_plan") else "") + cell(task["title"]), "",
                       f'{task["done"]} / {task["target"]} · 运行 {task["running"]} · 排队 {task["queued"]}', ""])
         for group in task["groups"]:
             lines.extend(["### " + cell(group["title"]), ""])

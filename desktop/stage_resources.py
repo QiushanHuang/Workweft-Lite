@@ -35,10 +35,13 @@ def stage(root: Path, destination: Path) -> None:
         raise ValueError("Duplicate or ambiguous resource path")
     sources = [regular_file(root, name) for name in names]
     # Refuse to package a local replacement for the stock demo.
-    demo = "examples/demo.json"
-    expected = "40fb97f1d5ce070368706590115a2fd21593bb9a5ad6f615322557b2ec68ba18"
-    if demo in names and sha256(sources[names.index(demo)].read_bytes()).hexdigest() != expected:
-        raise ValueError("The bundled demo was modified. Use --input for project data.")
+    expected = {
+        "examples/demo.json": "ec419062cec84b2c7bbbd831b314f208534e3d3b3301bd7062745d75ab7a09aa",
+        "examples/development.json": "9061976fdfe2b8b3f47941fd557f73cf3ad9be8e254bce7ddcc58e402dc79a58",
+    }
+    for demo, digest in expected.items():
+        if demo in names and sha256(sources[names.index(demo)].read_bytes()).hexdigest() != digest:
+            raise ValueError("The bundled demo was modified. Use --input for project data.")
     destination.mkdir()
     for name, source in zip(names, sources):
         target = destination / name

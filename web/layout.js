@@ -138,7 +138,10 @@ export function layoutWorkspace(main, view, modeOverride = '') {
       main.append(intro, board);
     }
   }
-  layout.classList.toggle('has-aligned-rail', Boolean(board && (view === 'task' || view === 'device')));
+  // Without a device rail the parent is block layout. Named subgrid rows
+  // would collapse onto each other, covering task actions with the group.
+  const aligned = !layout.classList.contains('lite-wide') && board && (view === 'task' || view === 'device');
+  layout.classList.toggle('has-aligned-rail', Boolean(aligned));
   const boardGroups = board && view === 'task' && separateMatrixRows(board);
   layout.classList.toggle('has-task-frames', Boolean(boardGroups));
   for (const groups of main.querySelectorAll('.groups')) layoutGroups(groups, modeOverride);

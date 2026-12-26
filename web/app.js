@@ -1,4 +1,5 @@
-import {request, scopedKey} from './scope.js';
+import {request, scopedKey, projectId} from './scope.js';
+import {initProjects, checkProjectRoute} from './projects.js';
 import {safe, href, deviceHref, hierarchyTiles, viewPaused, onViewActivity, shortDate} from './format.js';
 import {initUiPrefs, watchToolbar, wireWorkspaceNav, matrixNavigation, rememberReadingState, optionsMenu,
         wireDialogDismiss, readingPosition, restorePosition} from './navigation.js';
@@ -20,6 +21,8 @@ const storageKey=scopedKey('workweft.public.refresh');
 let data, previousRoute, dispose, etag, busy=false, timer, retry=false, held=false, seconds=20;
 let devicePage=0, queue='all', activeDevice, resizing, toastTimer;
 const positions = new Map();
+const projects=initProjects(main,notice,()=>refresh(true),()=>data);
+select('#markdown').href='/snapshot.md?project='+encodeURIComponent(projectId);
 const restoreGrid=matrixNavigation(main);
 const scrollWatch=new ResizeObserver(()=>{
   if(activeDevice && !viewPaused() && !window.wwPane?.resizing) {
@@ -57,12 +60,17 @@ function updateBoard(first) {
     main.innerHTML=boardShell();
     dispose=mountBoards(main.querySelector('[data-wb-host]'),{project:data.project.id,scope:main.querySelector('.ww-home')});
   }
-  fillBoard(main,{projects:[data.project]});
+  projects.render();
+  if(first)void projects.load();
+  const taskLabel=main.querySelector('[data-ww-item=tasks] h2');
+  if(!taskLabel.querySelector('small'))taskLabel.insertAdjacentHTML('beforeend','<small class="project-owner"></small>');
+  taskLabel.querySelector('small').textContent=data.project.title;
+  fillBoard(main,{projects:[data.project],local:data.local_project});
   refreshBoard(main);
   if(!first)window.dispatchEvent(new Event('observer-change'));
 }
 function paint(changed=true) {
-  if(!data)return;
+  if(!data || !checkProjectRoute())return;
   const dest=route();
   const first=previousRoute!==dest;
   if(first){
@@ -140,7 +148,8 @@ function paint(changed=true) {
     if(anchor.dataset.tab===tab)anchor.setAttribute('aria-current','page');
     else anchor.removeAttribute('aria-current');
   }
-  document.title=headline+' · Workweft 织程 Lite';
+  document.documentElement.dataset.projectTitle=project.title;
+  document.title=headline+(project.title===headline?'':' · '+project.title)+' · Workweft 织程 Lite';
   if(parts.length && headline!==project.title)parts.push([headline]);
   const trail=select('#crumbs');
   trail.innerHTML=parts.length?hierarchyTiles(parts):'';
@@ -177,9 +186,10 @@ function stamp(error='') {
   const message=error||data?.collection_error||'';
   const when=data?shortDate(data.captured_at):'';
   select('#sample-time').textContent=data?'来源时间 '+when+' · UTC+8':'暂无快照';
-  banner.textContent=[data?.demo?'演示数据 · Aurora':null,message,when?'快照 '+when+' (UTC+8)':''].filter(Boolean).join('　');
+  const source=data?.demo?'合成演示 · '+data.project.title:data?.local_project?'本地规划 · 仅记录，不执行或调度任务':'输入快照 · '+(data?.project.title||'');
+  banner.textContent=[data?source:null,message,when?(data?.local_project?'更新 ':'快照 ')+when+' (UTC+8)':''].filter(Boolean).join('　');
   banner.classList.toggle('is-error',!!message);
-  banner.hidden=!message && !data?.demo;
+  banner.hidden=!data&&!message;
 }
 function schedule(){
   clearTimeout(timer);
@@ -200,6 +210,7 @@ async function refresh(manual=false){
       if(!incoming.ok && incoming.status!==304)throw new Error();
       if(incoming.status!==304){
         const next=await incoming.json();
+        if(next.project.id!==projectId)throw new Error('项目已切换，请刷新页面');
         const tag=incoming.headers.get('ETag');
         const changed=!data||tag!==etag||!tag;
         // Compare only the relevant data for long-lived reading and editing views.
@@ -210,7 +221,8 @@ async function refresh(manual=false){
         if(changed&&!sameContent) paint(true);
         else if(manual && main.querySelector('.ww-home'))updateBoard(false);
       }else stamp();
-      if(manual)notice(data?.collection_error||'已核对快照 · '+shortDate(data.captured_at));
+      if(main.querySelector('.ww-home'))void projects.load();
+      if(manual)notice(data?.collection_error||(data.local_project?'已核对本机规划 · ':'已核对快照 · ')+shortDate(data.captured_at));
     }catch(err){
       if(incoming?.ok)throw err;
       stamp('无法读取数据源，请检查本机服务');
@@ -282,11 +294,26 @@ initUiPrefs();
 watchToolbar();
 wireWorkspaceNav();
 optionsMenu(select('#options-open'),preferences);
-initWorkspace(main,changed=>{if(changed.includes('agents'))window.dispatchEvent(new Event('observer-change'));});
+window.addEventListener('ww-storage-change',()=>{
+  if(!data)return;
+  if(isDevice())paint(false);
+  else if(fleet.childElementCount){
+    const restore=rememberReadingState(fleet);
+    fleet.innerHTML=fleetPanel(data.devices);
+    restore();
+  }
+});
+initWorkspace(main,changed=>{
+  if(changed.includes('agents'))window.dispatchEvent(new Event('observer-change'));
+  if(changed.includes('projects')){
+    void projects.load();
+    void refresh(true);
+  }
+});
 initNotes(main);
 bindCharts(main,new AbortController().signal);
 try{setIntervalValue(localStorage.getItem(storageKey)||'20s',false);}catch{setIntervalValue('20s',false);}
-void refresh();
+if(checkProjectRoute())void refresh();
 
 const finder=select('#finder'), input=select('#find-input'), results=select('#find-results');
 wireDialogDismiss(finder);

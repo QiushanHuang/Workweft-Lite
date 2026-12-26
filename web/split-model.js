@@ -1,7 +1,8 @@
+import {projectId, validProject} from './scope.js';
 // Leaves have stable slots. Reordering never moves an iframe in the DOM.
 export const limit = 4;
 export const gap = 10;
-export const leaf = (id, route) => ({id,route});
+export const leaf = (id, route, project=projectId) => ({id,route,project});
 export const pair = (axis,a,b,ratio=.5) => ({axis,a,b,ratio});
 export const leaves = t => t.axis ? [...leaves(t.a),...leaves(t.b)] : [t];
 export const clamp = (n,min,max) => Math.min(max,Math.max(min,n));
@@ -18,13 +19,13 @@ export function label(route) {
   return '任务总览';
 }
 
-export function nextLeaf(tree) {
+export function nextLeaf(tree,project=projectId) {
   const list = leaves(tree);
   const id = [1,2,3,4].find(n => !list.some(p => p.id === n));
   if (!id) return null;
   const route = ['#projects','#/','#devices','#agents/chats','#research']
     .find(r => !list.some(p => label(p.route) === label(r)));
-  return leaf(id,route);
+  return leaf(id,route,project);
 }
 
 export function preset(mode,route) {
@@ -57,6 +58,7 @@ export function serialize(tree,active,zoom) {
   function write(t) {
     if (!t.axis) {
       params.set('p'+t.id,t.route.slice(1));
+      if(t.project)params.set('project'+t.id,t.project);
       return String(t.id);
     }
     return t.axis+Math.round(t.ratio*10000)+','+write(t.a)+','+write(t.b);
@@ -78,7 +80,9 @@ export function deserialize(hash) {
     if (/^[1-4]$/.test(value)) {
       const route = '#'+(params.get('p'+value) || '');
       if (used.has(value) || !validRoute(route)) return null;
-      const t = leaf(Number(value),route);
+      const ids=params.getAll('project'+value);
+      if(ids.length>1 || (ids.length&&!validProject(ids[0])))return null;
+      const t = leaf(Number(value),route,ids[0]);
       used.set(value,t);
       return t;
     }

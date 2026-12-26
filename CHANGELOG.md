@@ -1,5 +1,26 @@
 # Changelog · 更新记录
 
+## [1.5.0](https://github.com/QiushanHuang/Workweft-Lite/releases/tag/v1.5.0) · 2026-12-26
+
+[Release notes and downloads · 更新说明与下载](docs/releases/v1.5.0.md)
+
+### Projects
+
+- Compare the two synthetic examples side by side, or serve up to 32 distinct v1 snapshots with repeated `--input`. Each tab and pane retains its project ID, including when a native menu command changes the view.
+- The project switcher shows the total number of projects, task counts, local plans and archived tasks. Conversation links identify their destination.
+- Create a project, add a local plan and record completed units. Concurrent saves check the previous count and revision. Imported progress and timestamps stay intact.
+- A stale page cannot save to a different input collection. Projects without a device rail keep task controls accessible on wide displays.
+
+### Devices and AI handoff
+
+- Host cards include storage. Pin a reported volume or return to automatic selection. Unplugged volumes keep their identity. Existing `disk` snapshots still work.
+- Copy a project or task summary for review. MCP adds `list_projects`, explicit project scoping, volume readings without mount paths, and `workweft://handoff`. Multi-project clients must pass `project_id` or set `--project` at startup.
+- Reorganized both quick starts around one traceable job, with a looping tour, static alternative, updated screenshots and a multi-project example.
+
+### 中文摘要
+
+支持跨项目切换与分屏、新建本地计划、手动填写进度以及按主机固定存储盘。项目入口与项目对话分开。修正无设备项目的按钮遮挡、原生菜单项目丢失及旧页面跨清单误写。只读 MCP 按项目定位，复制交接时附带来源和时间。单项目快照仍可使用。
+
 ## [1.4.0](https://github.com/QiushanHuang/Workweft-Lite/releases/tag/v1.4.0) · 2026-12-26
 
 First standalone public release of Workweft Lite. The number follows the Lite client line. [Release notes and installation](docs/releases/v1.4.0.md)

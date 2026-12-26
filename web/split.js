@@ -1,4 +1,4 @@
-import {request as scopedRequest, scopedKey} from './scope.js';
+import {request as scopedRequest, scopedKey, projectId, projectURL, validProject, collection} from './scope.js';
 import {clamp,deserialize,label,layout,leaves,limit,measure,nextLeaf,pair,parentOf,preset,replace,serialize,validRoute} from './split-model.js';
 
 function appearance(options) {
@@ -21,7 +21,7 @@ let drag, raf, saveTimer;
 
 function save() {
   clearTimeout(saveTimer);
-  const path = '/split/'+serialize(tree,active,zoom);
+  const path = '/split/?project='+projectId+serialize(tree,active,zoom);
   if (path !== location.pathname+location.search+location.hash)
     history.replaceState(null,'',path);
 }
@@ -198,7 +198,7 @@ function makePane(node) {
   const frame = document.createElement('iframe');
   const loading = document.createElement('div');
   loading.className = 'pane-loading';
-  const src = () => '/pane/?slot='+node.id+node.route;
+  const src = () => '/pane/?slot='+node.id+'&project='+node.project+node.route;
   const view = {el,frame,loading};
   function load() {
     loading.hidden=false;
@@ -262,15 +262,15 @@ function exit(node) {
   save();
   // This tab can reopen the same arrangement without sharing its private
   // routes with other browsers. Store no document, chat or annotation contents.
-  try { sessionStorage.setItem(scopedKey('ww.last-desk.v1'),serialize(tree,node,false)); } catch {}
+  try { sessionStorage.setItem('ww.last-desk.v1:'+collection,serialize(tree,node,false)); } catch {}
   // Keep the chosen board when returning to a single document.
   try {
-    const suffix = ':pane:?slot='+node.id;
+    const suffix = ':pane:?slot='+node.id+'&project='+node.project;
     for (const key of Object.keys(sessionStorage))
       if (key.endsWith(suffix) && /^(workweft\.board|task-monitor\.project-view)\./.test(key))
         sessionStorage.setItem(key.slice(0,-suffix.length),sessionStorage.getItem(key));
   } catch { /* storage is optional */ }
-  location.assign('/'+node.route);
+  location.assign(projectURL(node.project,node.route,false));
 }
 function act(action,node=active) {
   if (!views.has(node)) return;
@@ -296,7 +296,7 @@ function act(action,node=active) {
     parent.axis = parent.axis==='x' ? 'y':'x';
     zoom=false;
   } else if (action==='right' || action==='down') {
-    const fresh = nextLeaf(tree);
+    const fresh = nextLeaf(tree,node.project);
     if (!fresh) {
       status.textContent='已达四格上限，请先关闭一格';
       return;
@@ -321,42 +321,30 @@ function act(action,node=active) {
 
 // Sibling panels normally subscribe to the same revision. Share only the in-flight
 // GET, never cache results or coalesce mutations. Reserving sockets keeps refresh responsive.
-function watch(query) {
-  if (!polls.has(query)) {
-    const task = scopedRequest('/api/v1/workspace'+query,{cache:'no-store',signal:AbortSignal.timeout(23000)})
+function watch(context,query) {
+  const key=context.scope+':'+query;
+  if (!polls.has(key)) {
+    const task = scopedRequest('/api/v1/workspace'+query,{cache:'no-store',signal:AbortSignal.timeout(23000)},context)
       .then(async res => ({status:res.status,text:await res.text()}))
-      .finally(() => polls.delete(query));
-    polls.set(query,task);
+      .finally(() => polls.delete(key));
+    polls.set(key,task);
   }
-  return polls.get(query);
+  return polls.get(key);
 }
 
-// One automatic collection across panes; no sharing of manual refreshes,
-// history, edits or settings. Concurrent consumers get independent Response bodies.
+// Only automatic reads of the same project/revision may share an in-flight request.
 const samples=new Map(), observations=new Map();
-let capture, capturedAt=-Infinity;
-async function sample(collect,etag,devicesOnly) {
-  const projected=devicesOnly && !(collect && !zoom && leaves(tree).some(n=>n.route.startsWith('#/')));
-  const request=async(post)=>{
-    const headers=projected?{'X-Workweft-View':'devices'}:{};
-    if(etag && !post) headers['If-None-Match']=etag;
-    const r=await scopedRequest(post?'/api/v1/refresh':'/api/v1/current',
-      {method:post?'POST':'GET',cache:'no-store',headers,signal:AbortSignal.timeout(post?30000:15000)});
-    return {status:r.status,headers:r.headers,bytes:r.status===304?null:await r.arrayBuffer(),projected};
-  };
-  if(collect && !capture && performance.now()-capturedAt>380){
-    capture=request(true).then(result=>{
-      if(result.status===200)capturedAt=performance.now();
-      return result;
-    }).finally(()=>{capture=null});
+async function sample(context,collect,etag,devicesOnly) {
+  async function fetchSample(){
+    const headers=devicesOnly?{'X-Workweft-View':'devices'}:{};
+    if(etag && !collect) headers['If-None-Match']=etag;
+    const r=await scopedRequest(collect?'/api/v1/refresh':'/api/v1/current',
+      {method:collect?'POST':'GET',cache:'no-store',headers,signal:AbortSignal.timeout(collect?30000:15000)},context);
+    return {status:r.status,headers:r.headers,bytes:r.status===304?null:await r.arrayBuffer()};
   }
-  if(capture){
-    const result=await capture;
-    if(!result.projected||devicesOnly)return new Response(result.bytes,{status:result.status,headers:result.headers});
-  }
-  const key=(projected?'devices:':'full:')+etag;
-  if(!samples.has(key))samples.set(key,request(false).finally(()=>samples.delete(key)));
-  const r=await samples.get(key);
+  const key=context.scope+(devicesOnly?':devices:':':full:')+etag;
+  if(!collect&&!samples.has(key))samples.set(key,fetchSample().finally(()=>samples.delete(key)));
+  const r=await (collect?fetchSample():samples.get(key));
   return new Response(r.bytes,{status:r.status,headers:r.headers});
 }
 
@@ -384,6 +372,13 @@ function connect(child,notify,warn) {
   const node = leaves(tree).find(n => views.get(n).frame.contentWindow===child);
   if (!node || child.location.origin!==location.origin || child.location.pathname!=='/pane/') return;
   const view = views.get(node);
+  const meta=name=>child.document.querySelector('meta[name="'+name+'"]')?.content;
+  const context={projectId:meta('ww-project'),scope:meta('ww-scope')};
+  if(!validProject(context.projectId)||!context.scope)return;
+  if(node.project!==context.projectId){
+    node.project=context.projectId;
+    changed();
+  }
   view.notify = notify;
   clearTimeout(view.timer);
   view.loading.hidden = true;
@@ -398,13 +393,13 @@ function connect(child,notify,warn) {
       node.route=route;
       changed();
     }
-    const title=child.document.title.split(' · Workweft')[0].trim();
-    view.caption=/^#(?:devices\/|\/[^/])/.test(route) && title && !title.startsWith('Workweft')
-      ? title.slice(0,40) : '';
+    const title=child.document.title.replace(/ · Workweft 织程 Lite$/,'').trim();
+    view.caption=child.document.documentElement.dataset.projectTitle ? title.slice(0,80) : '';
     if(titleFor(node)!==before)decorate();
   }
   sync();
-  return {activate:()=>focusPane(node), act:cmd=>act(cmd,node),sync,watch,warn,sample,observe,appearance,
+  return {activate:()=>focusPane(node), act:cmd=>act(cmd,node),sync,watch:query=>watch(context,query),warn,
+    sample:(...args)=>sample(context,...args),observe,appearance,
     get suspended(){return !views.has(node)||(zoom && node!==active)},
     get resizing(){return !!drag}
   };
@@ -455,7 +450,7 @@ window.addEventListener('hashchange',()=>{
   const remaining=new Set(current);
   function reuse(node){
     if(node.axis)return pair(node.axis,reuse(node.a),reuse(node.b),node.ratio);
-    const keep=current.find(p=>p.id===node.id && p.route===node.route);
+    const keep=current.find(p=>p.id===node.id && p.route===node.route && p.project===node.project);
     if(keep)remaining.delete(keep);
     return keep||node;
   }

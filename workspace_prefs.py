@@ -15,7 +15,7 @@ MAX_INTEGER = 2**53 - 1
 KEY = re.compile(r'[A-Za-z0-9_.-]{1,96}')
 RESERVED = {'__proto__', 'constructor', 'prototype'}
 CHANNELS = ('tasks', 'projects', 'research', 'agents', 'history')
-WRITES = {'/api/v1/observer': ('agents',)}
+WRITES = {'/api/v1/observer': ('agents',), '/api/v1/projects': ('projects',)}
 
 
 def _unique_keys(pairs):
@@ -30,6 +30,11 @@ def _validate(value, depth=0):
         raise ValueError('布局层级过深')
     if isinstance(value, dict) and len(value) <= 512:
         for key, item in value.items():
+            if key.startswith('volume:'):
+                if (not re.fullmatch(r'volume:[A-Za-z0-9][A-Za-z0-9_.-]{0,95}', key)
+                        or not isinstance(item, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,95}', item)):
+                    raise ValueError('磁盘选择无效')
+                continue
             if not KEY.fullmatch(key) or RESERVED.intersection(key.split('.')):
                 raise ValueError('布局键无效')
             _validate(item, depth + 1)

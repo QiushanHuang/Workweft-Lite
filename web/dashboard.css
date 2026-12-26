@@ -359,7 +359,9 @@ body .monitor-breadcrumb .hierarchy-tiles li>a:hover {color:var(--green-hover);b
   body .monitor-breadcrumb .hierarchy-tiles li {max-width:100%;gap:0}
   body .monitor-breadcrumb .hierarchy-tiles li > :is(a,.nav-current) {font-size:.73rem;padding-inline:3px}
 }
-[data-pane] body:is([data-view="fleet"],[data-view="task"],[data-view="device"]) #crumbs {display:none}
+/* Keep the return path and project identity in compact panes. */
+[data-pane] body:is([data-view="fleet"],[data-view="task"],[data-view="device"]) #crumbs li:nth-child(n+3),
+[data-pane] body:is([data-view="fleet"],[data-view="task"],[data-view="device"]) #crumbs li:nth-child(2)::after {display:none}
 #main .tasknav {background:color-mix(in srgb,var(--border) 28%,var(--bg));border:0;gap:2px;padding:4px;border-radius:var(--radius);max-width:100%}
 #main .tasknav a {border-radius:var(--radius-sm);padding:7px 13px;font-size:.83rem;color:var(--ww-caption);font-weight:545}
 #main .tasknav a[aria-current] {background:white;color:var(--green-hover);font-weight:660;border-color:transparent;box-shadow:0 1px 3px #142f4616}
@@ -467,17 +469,18 @@ body .monitor-breadcrumb .hierarchy-tiles li>a:hover {color:var(--green-hover);b
   .ww-home .ww-project footer {justify-content:flex-start}
 }
 
-@media(max-width:540px) {
+@media(max-width:760px) {
   #main .ww-home .wb:not([data-editing]) .wb-toolbar:has(>.wb-links:nth-child(5)) {
-    grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;gap:4px;
+    grid-template-columns:repeat(4,minmax(0,1fr));padding:5px;gap:4px;
   }
-  #main .ww-home .wb-toolbar>.wb-links:nth-child(5) {display:contents}
+  #main .ww-home .wb-toolbar>.wb-links:nth-child(5) {grid-template-columns:repeat(3,minmax(0,1fr))}
   #main .ww-home .wb-toolbar:has(>.wb-links:nth-child(5))>button,
   #main .ww-home .wb-toolbar>.wb-links:nth-child(5)>.action-link {
     font-size:.78rem;min-height:34px;padding-inline:4px;justify-content:center
   }
   #main .ww-home .wb-toolbar:has(>.wb-links:nth-child(5))>button:first-child {font-size:.78rem}
 }
-@media(max-width:370px){
+@media(max-width:380px){
+  #main .ww-home .wb:not([data-editing]) .wb-toolbar:has(>.wb-links:nth-child(5)) {grid-template-columns:repeat(2,minmax(0,1fr))}
   #main .ww-home .wb:not([data-editing]) .wb-toolbar:has(>.wb-links:nth-child(5))>button {font-size:.73rem;padding-inline:2px}
 }

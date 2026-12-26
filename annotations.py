@@ -240,7 +240,7 @@ class AnnotationStore:
             body = json.loads(raw.decode('utf-8'), object_pairs_hook=_unique)
             result, status = self.save(body)
             if result.get('changed'):
-                request.server.workspace.notify(url.path)
+                request.workspace.notify(url.path)
             return request.send_json(result, status)
         except KeyError:
             return request.send_json({'error': '注释不存在'}, 404)

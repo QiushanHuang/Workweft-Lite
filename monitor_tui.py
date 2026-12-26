@@ -142,7 +142,7 @@ def lookup(items, key):
 
 
 def title(record):
-    return show(record.get('title') or record.get('id'))
+    return ('本地规划 · ' if record.get('local_plan') else '') + show(record.get('title') or record.get('id'))
 
 
 def group_title(group):
@@ -658,7 +658,8 @@ def make_page(snapshot, view, width=None, *, height=None):
 
 
 def feed_status(snapshot):
-    return '演示数据 · Aurora' if snapshot.get('demo') else ''
+    label = '合成演示' if snapshot.get('demo') else '本地规划' if snapshot.get('local_project') else '输入快照'
+    return label + ' · ' + show(snapshot.get('project', {}).get('title', ''))
 
 
 def check_snapshot(snapshot):
@@ -860,7 +861,9 @@ def task_items(task):
 
 
 def task_summary(task):
-    page = Page(title(task), [totals(task_items(task), task), '上游检查  ' + observed(task.get('observation'))])
+    stamp = ('本地规划 · 不执行或调度  ' + timestamp(task.get('observed_at')) if task.get('local_plan')
+             else '上游检查  ' + observed(task.get('observation')))
+    page = Page(title(task), [totals(task_items(task), task), stamp])
     if task.get('description'):
         page.lines.append(Line(show(task['description'])))
     if not objects(task.get('groups')):

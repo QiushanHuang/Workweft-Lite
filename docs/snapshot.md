@@ -30,6 +30,19 @@ The file is a point-in-time description of one project. A producer writes it, an
 
 This displays three completed units, one in progress and one unstarted. Every item has a target. Totals are sums of items, including archived tasks in the project coverage card. The current-task card excludes archived tasks.
 
+## Read multiple projects
+
+```sh
+./task-monitor validate --input examples/demo.json --input examples/development.json
+./task-monitor serve --input examples/demo.json --input examples/development.json --port 48765 --open
+```
+
+Supply up to 32 inputs. Each file must pass validation at startup and keep its own distinct `project.id`. Shared task, report or device IDs across projects are allowed. A malformed update affects only the corresponding project. A project URL looks like `/?project=workweft-lite#/ui`. Omitting all inputs loads the two synthetic examples.
+
+Without `--project`, the browser opens the remembered project or the first input. Pass `--project ID` to set the launch default. Terminal `tui` and `snapshot` use the first input unless you name a project. `validate` reports all configured inputs by default.
+
+The web service stores local projects, manual counts and remembered selection under `--state/collection-<digest>/plans.json`. The scope uses the sorted set of input IDs and demo/file modes. Switching files with the same IDs and modes reuses plans. A changed set opens a different collection. Limits are 32 local projects, 200 plans per project, 1–1,000,000,000 units per plan and 4 MiB for the ledger. A manual update must be between zero and the target and match the previous completed count and revision. It never increments input coverage, alters a source file or creates jobs. CLI and [MCP](mcp.md) readers include plans only with an explicit matching `--state`.
+
 ## Replace a snapshot safely
 
 Give each project a stable, distinct `project.id`. From the checkout, the following optional exercise creates and updates a file in a fresh temporary directory. The source examples stay unchanged.
@@ -107,10 +120,28 @@ Use UTF-8 JSON up to 8 MiB. Unknown fields and duplicate keys are rejected. IDs 
 | `observed_at`, `quality` | Source time and quality of this reading |
 | `cpu_model`, `logical_cpus`, `cpu_percent`, `per_cpu_percent`, `load_avg` | Model, core count, 0–100 percent, per-core readings and up to three load averages |
 | `gpus` | Array with a `name` and optional `percent`, `memory_used_bytes`, `memory_total_bytes` |
-| `memory`, `disk` | Each has `used_bytes` and `total_bytes` |
+| `memory`, `disk` | Each has `used_bytes` and `total_bytes`. The legacy `disk` reading remains a fallback. |
+| `storage_volumes` | Up to 128 volumes per host, identified by stable IDs |
 | `network_io` | `rx_bytes_s`, `tx_bytes_s` and optional `interface` |
 | `history` | Timestamped readings with `observed_at` and optional `cpu_percent`, `gpu_percent`, `memory_percent` |
 | `processes` | Array with `name`, `pid`, `cpu_percent`, `rss_bytes` |
+
+### Storage volume example
+
+Provide the following array at `devices[].telemetry.storage_volumes` for a `Studio` or `Host`.
+
+```json
+[
+  {"id":"system","title":"System","path":"/","kind":"system","used_bytes":471109206016,"total_bytes":1099511627776},
+  {"id":"archive","title":"Media","path":"/media/aurora","kind":"external","used_bytes":3298534883328,"total_bytes":4398046511104,"free_bytes":1099511627776}
+]
+```
+
+Keep the ID stable across mount changes. `kind` is `system`, `internal`, `external` or `local`. `total_bytes` must be a positive integer. `used_bytes` and optional `free_bytes` must be nonnegative integers whose sum is at most the total. Volumes sharing physical space should never be summed. The path is display text. The app does not mount or scan it.
+
+Auto selection prefers the system volume and then an internal volume. A pinned ID is scoped to the current project and device. If the volume disappears, its capacity is unavailable until it returns or the user chooses another volume. A legacy `disk` reading alone cannot be pinned.
+
+### Jobs
 
 A job references a device ID and has status `running`, `queued`, `failed` or `done`. Active jobs are grouped by device. A producer may supply larger summary counts than the available job list. Smaller counts are rejected. Item counts refer to work units and can differ from job counts.
 
@@ -126,13 +157,14 @@ Agents, turns and goals use `active`, `done`, `waiting`, `blocked`, `idle` or `f
 
 | Read endpoint | Returns |
 | --- | --- |
+| `GET /api/v1/projects` | Project directory, counts, local planning revision and source type |
 | `GET /api/v1/health` | Version and demo/file mode |
 | `GET /api/v1/current` | Full normalized snapshot with derived progress and queues. Supports `If-None-Match` and 304. |
 | `GET /api/v1/workweft/board` | Current task totals and selected device metrics |
 | `GET /api/v1/research` | Questions, relations and report availability |
 | `GET /snapshot.md` | Downloadable Markdown progress tables |
 
-The response includes derived fields. Use the input schema above for a producer. Reports, job text and conversations can be visible to other processes on the same machine. The local API has no account system. Do not expose it through a public proxy.
+Pass `X-Workweft-Project: aurora` for a specific project. The Markdown download also accepts `/snapshot.md?project=aurora`. Only the dashboard sends same-origin writes scoped to a project, collection and revision. The response includes derived fields. Use the input schema above for a producer. Reports, job text and conversations can be visible to other processes on the same machine. The local API has no account system. Do not expose it through a public proxy.
 
 One service should own a project's state. Point other windows or the desktop app at that service. Layout and annotation updates carry a project scope and revision. Demo mode and file input use separate state directories, including when a file reuses the demo ID. Keep a copy of your input and `--state` directory before upgrading. Reusing a file-mode project ID intentionally reuses that project's saved state.
 
@@ -142,3 +174,7 @@ One service should own a project's state. Point other windows or the desktop app
 - 完成、运行、排队和失败数量互斥，总和不能超过目标。项目覆盖包含已归档任务，当前看板只展示活跃任务。作业按设备汇总，任务按工作单元求和。
 - 服务启动时会校验文件。运行期间若新文件无效，会显示最近一次有效记录与警告。更换项目 ID 时重启服务。设备质量由上游按观测时刻填写。
 - 文件模式按项目 ID 复用本地状态。不同项目应使用不同 ID，同一项目的多个窗口请连接同一个服务。真实报告、对话与作业清单应保存在仓库外。
+
+- 每个 `--input` 绑定一个稳定的项目 ID。项目内可以有多条任务。启动时显式传 `--project` 指定默认项目。浏览器切换项目不会切走其他标签页。
+- 选盘用 `storage_volumes` 中的稳定 ID，不要用列表下标。旧 `disk` 仍可显示。如果固定卷缺失，等它恢复或手动切回自动。
+- 计划进度只在本机记录。输入项目集合发生变化后，若需找回原计划，请恢复相同的 ID 集合、来源模式及 `--state`。

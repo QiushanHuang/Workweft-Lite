@@ -1,4 +1,4 @@
-# Workweft 织程 Lite 1.4.0 · macOS
+# Workweft 织程 Lite 1.5.0 · macOS
 
 桌面端使用 AppKit 和系统 WebKit，支持 macOS 14 及以上版本。默认构建同时包含 Apple Silicon 和 Intel 版本。
 
@@ -12,6 +12,16 @@
 
 ```sh
 open -n "/Applications/Workweft 织程 Lite.app" --args --port 48765
+```
+
+## 多项目与磁盘
+
+第一次打开可用 Aurora 和 Workweft Lite 开发两个合成项目。「全部项目」可以比较项目，「当前项目」用于切换。每个窗口或标签页保留自己的项目。菜单跳转和 Markdown 导出跟随当前标签页。选择需要核对的主机，在「存储」固定对应的盘。相同项目与设备的选择会同步到连接同一服务的窗口。
+
+需要自己的项目时，在源码目录启动下列服务，再在另一终端执行上方 `open` 命令。替换 `--input` 后面的文件即可。使用同一个 `--state` 和输入组合可在重启后继续本地计划。
+
+```sh
+./task-monitor serve --input examples/minimal.json --input examples/development.json --port 48765 --open
 ```
 
 ## 窗口、标签页与分屏

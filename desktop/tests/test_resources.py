@@ -42,11 +42,13 @@ class StagingTests(unittest.TestCase):
 
     def test_modified_demo_is_not_bundled(self):
         (self.root / "examples").mkdir()
-        (self.root / "examples/demo.json").write_text("{}")
-        self.manifest.write_text("task_monitor.py\nexamples/demo.json\n")
-        with self.assertRaisesRegex(ValueError, "demo was modified"):
-            stage(self.root, self.output)
-        self.assertFalse(self.output.exists())
+        for sample in ("demo.json", "development.json"):
+            with self.subTest(sample=sample):
+                (self.root / "examples" / sample).write_text("{}")
+                self.manifest.write_text("task_monitor.py\nexamples/" + sample + "\n")
+                with self.assertRaisesRegex(ValueError, "demo was modified"):
+                    stage(self.root, self.output)
+                self.assertFalse(self.output.exists())
 
     def test_no_server(self):
         self.manifest.write_text("web/index.html\n")
